@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petite France</title>
+<meta name="description" content="Petite France, le jeu de village à la française de Nobrayn Labs. Rallumez le four, réveillez le village, tenez tête au promoteur.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : la nuit Nobrayn Labs éclairée par la lumière dorée du jeu
+   IDEA le village sort de la nuit : chaque image du jeu est une fenêtre allumée dans l'univers du labo
+   PICTURE les vraies captures du jeu ; au centre, le village qui grandit de 10 à 3 000 habitants au défilement
+   COLOUR nuit #0a0a0b, crème #fbf3e1, doré baguette #f2b441, rouge tuile #d8492f ; menthe réservée à Nobrayn
+   TYPE DM Serif Display (le jeu) + Inter Tight / Inter (le labo)
+   LAYOUT image plein écran et titre en bas à gauche ; ensuite deux colonnes texte + écran du jeu, empilées au téléphone */
+:root{color-scheme:dark;--night:#0a0a0b;--card:rgba(20,19,17,.86);--mint:#b8f5d0;--gold:#f2b441;--tile:#d8492f;--cream:#fbf3e1;--brown:#2b1a10;--soft:#a9a59c;--text:#ddd8cd;--line:rgba(251,243,225,.14);--pad:max(5vw,16px,env(safe-area-inset-left,0px));--padR:max(5vw,16px,env(safe-area-inset-right,0px));--serif:"DM Serif Display",Georgia,serif;--disp:"Inter Tight",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{margin:0;font-weight:400}
+h1,h2{font-family:var(--serif);letter-spacing:-.01em;line-height:1.02;color:var(--cream)}
+h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-height:1.15}
+p{margin:0}
+.band{padding-left:var(--pad);padding-right:var(--padR)}
+.wrap{max-width:1240px;margin-inline:auto}
+section{position:relative;z-index:1}
+::selection{background:var(--gold);color:var(--brown)}
+.dust{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100lvh}
+.k{font-size:14px;color:var(--gold);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.k::before{content:"";width:22px;height:1px;background:var(--gold)}
+.lead{font-size:clamp(17px,1.35vw,20px);color:var(--text);max-width:46ch}
+.sec{padding-block:clamp(80px,13vh,150px)}
+.h2{font-size:clamp(40px,5.4vw,84px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w i{display:inline-block;font-style:normal}
+
+/* navigation Nobrayn */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 16px) var(--padR) 16px var(--pad);transition:transform .5s}
+.nav.hide{transform:translateY(-110%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.02em}
+.logo svg{width:26px;height:26px}
+.logo b{font-weight:400;opacity:.65}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;font-size:14px;font-weight:500;padding:9px 13px;border-radius:8px;transition:background .25s}
+.links a:hover{background:rgba(255,255,255,.1)}
+.links a.back{background:rgba(255,255,255,.1)}
+@media(max-width:900px){.links a:not(.back){display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-content:end;padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(32px,7vh,72px));padding-top:120px;overflow:clip}
+.hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 60% 35%,transparent 30%,rgba(10,10,11,.55) 70%,var(--night) 100%),linear-gradient(180deg,rgba(10,10,11,.65) 0,transparent 22%,transparent 45%,rgba(10,10,11,.82) 78%,var(--night) 100%)}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--brown);background:var(--gold);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brown);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(60px,10.5vw,176px);line-height:.92}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,36px);color:var(--gold);margin-top:10px}
+.hero .side{display:grid;gap:20px;padding-bottom:8px}
+.hero .side p{color:var(--text);font-size:clamp(16px,1.2vw,18px);max-width:36ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--cream);background:rgba(10,10,11,.5)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:22px}}
+
+/* le jeu */
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center}
+.two .txt{display:grid;gap:22px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
+.stats div{background:var(--night);padding:20px 22px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1;color:var(--cream);white-space:nowrap}
+.stats span{font-size:14px;color:var(--soft)}
+.phone{width:min(330px,74vw);aspect-ratio:640/1385;border-radius:38px;border:9px solid #1d1c1a;outline:1px solid rgba(251,243,225,.2);overflow:hidden;justify-self:center;box-shadow:0 0 90px rgba(242,180,65,.22);background:#1d1c1a}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone.l{transform:rotate(-3deg)}.phone.r{transform:rotate(3deg)}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two .phone{order:2}}
+
+/* le village qui grandit */
+.evo{height:460svh}
+.evo .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:end}
+.evo .imgs{position:absolute;inset:0}
+.evo .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.evo .imgs img:first-child{opacity:1}
+.evo .imgs::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night) 0,rgba(10,10,11,.25) 16%,transparent 40%,rgba(10,10,11,.8) 76%,var(--night) 100%)}
+.evo .hud{position:relative;padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(28px,6vh,60px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.count{font-family:var(--serif);font-size:clamp(72px,13vw,210px);line-height:.85;color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap}
+.count small{display:block;font-family:Inter,sans-serif;font-size:clamp(15px,1.3vw,19px);color:var(--gold);margin-top:14px;letter-spacing:0}
+.chap{display:grid;gap:8px;padding-bottom:6px}
+.chap .n{font-size:14px;color:var(--gold);font-weight:500}
+.chap h3{font-family:var(--serif);font-size:clamp(26px,2.8vw,42px);color:var(--cream);font-weight:400}
+.chap p{color:var(--text);max-width:40ch;min-height:3.2em}
+.ticks{display:flex;gap:6px;margin-top:10px}
+.ticks i{flex:1;height:3px;border-radius:2px;background:rgba(251,243,225,.2);overflow:hidden;position:relative}
+.ticks i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.evo .top{position:absolute;left:var(--pad);right:var(--padR);top:calc(env(safe-area-inset-top,0px) + 84px);font-size:14px;color:var(--cream)}
+@media(max-width:860px){.evo .hud{grid-template-columns:1fr;gap:18px}.evo .imgs img{object-position:55% 50%}}
+html:not(.fx) .evo{height:auto}
+html:not(.fx) .evo .stick{position:relative;height:auto;min-height:80svh}
+
+/* l'enjeu */
+.letter{background:var(--cream);color:var(--brown);border-radius:6px;padding:clamp(22px,3vw,40px);transform:rotate(-1.6deg);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(43,26,16,.08);position:relative;max-width:520px;justify-self:center}
+.letter .stamp{position:absolute;right:18px;top:-14px;font-size:12px;font-weight:600;color:var(--tile);border:2px solid var(--tile);padding:5px 10px;border-radius:4px;transform:rotate(6deg);background:var(--cream);text-transform:uppercase;letter-spacing:.04em}
+.letter h3{font-family:var(--serif);font-weight:400;font-size:22px;color:#33456b;margin-bottom:14px}
+.letter p{font-family:Georgia,serif;font-size:clamp(17px,1.4vw,20px);line-height:1.6}
+.letter .sig{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:22px;text-align:right}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(48px,8vh,90px)}
+.box{border:1px solid var(--line);border-radius:18px;padding:24px 22px;background:var(--card);display:grid;gap:8px;align-content:start}
+.box svg{width:34px;height:34px;margin-bottom:8px}
+.box h3{font-size:21px;color:var(--cream)}
+.box p{font-size:15px;color:var(--text)}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+
+/* le concept */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{font:500 14px Inter,sans-serif;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;transition:all .25s}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--brown)}
+.chips button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.job{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.job b{display:block;font-family:var(--disp);font-weight:500;font-size:17px;color:var(--cream)}
+.job em{font-style:normal;font-size:13px;color:var(--gold)}
+.job p{font-size:14px;color:var(--text);margin-top:6px}
+.res{font-size:15px;color:var(--cream);border-left:2px solid var(--gold);padding-left:14px}
+.never{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.never div{background:var(--night);padding:20px;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--text)}
+.never svg{width:20px;height:20px;flex:none;margin-top:2px}
+.nt{font-size:15px;color:var(--soft);margin:clamp(48px,8vh,90px) 0 14px}
+@media(max-width:900px){.never{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.jobs,.never{grid-template-columns:1fr}}
+
+/* galerie */
+.gal{padding-block:clamp(40px,8vh,90px)}
+.gal .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:all .25s}
+.arrows button:hover{background:var(--gold);color:var(--brown);border-color:var(--gold)}
+.arrows svg{width:18px;height:18px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--padR) 8px var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:min(820px,84vw);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;background:rgba(10,10,11,.72);color:var(--cream);padding:5px 11px;border-radius:99px}
+
+/* le but */
+.pill{display:inline-flex;gap:10px;align-items:flex-start;border:1px solid rgba(242,180,65,.5);color:var(--cream);border-radius:14px;padding:12px 16px;font-size:14px;max-width:52ch;background:rgba(242,180,65,.07)}
+.pill svg{width:18px;height:18px;flex:none;margin-top:1px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,7vh,72px)}
+.part{border:1px solid var(--line);border-radius:18px;padding:24px 22px;background:var(--card)}
+.part b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,72px);line-height:1;color:var(--gold)}
+.part h3{font-size:19px;color:var(--cream);margin-top:10px}
+.part p{font-size:15px;color:var(--text);margin-top:6px}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,48px);background:var(--card)}
+.est h3{font-size:clamp(24px,2.4vw,34px);color:var(--cream)}
+.est .ctl{display:grid;gap:18px;align-content:start}
+.est label{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.est label b{font-family:var(--disp);font-weight:500;font-size:22px;color:var(--cream);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--f,10%),rgba(251,243,225,.2) var(--f,10%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(251,243,225,.2)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);border:4px solid var(--night);box-shadow:0 0 0 1px var(--gold);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid var(--night);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:500 14px Inter,sans-serif;color:var(--cream);background:transparent;border:0;padding:10px 8px;cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--brown)}
+.est .out{display:grid;gap:18px;align-content:start}
+.big{font-family:var(--serif);font-size:clamp(54px,7vw,104px);line-height:.95;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-family:Inter,sans-serif;font-size:15px;color:var(--soft);display:block;margin-top:8px}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--text)}
+.rows b{font-weight:500;color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fine{font-size:13px;color:var(--soft);margin-top:16px;max-width:90ch}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:860px){.parts,.est,.rules{grid-template-columns:1fr}}
+
+/* suite + fin */
+.next{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(36px,6vh,64px)}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
+.next h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,44px);color:var(--cream)}
+.regs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.regs div{border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--soft)}
+.regs b{display:block;font-family:var(--disp);font-weight:500;font-size:17px;color:var(--cream)}
+@media(max-width:860px){.next .wrap{grid-template-columns:1fr}.regs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.end{text-align:center;padding-block:clamp(90px,16vh,180px) clamp(40px,8vh,80px)}
+.end h2{font-size:clamp(44px,7vw,110px)}
+.end p{color:var(--text);margin:18px auto 30px;max-width:44ch;font-size:clamp(16px,1.3vw,19px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500;font-size:14px;padding:11px 20px;border-radius:8px;white-space:nowrap;transition:background .3s,color .3s}
+.btn.m{background:var(--gold);color:var(--brown)}.btn.m:hover{background:var(--cream)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}.btn.g:hover{background:rgba(255,255,255,.22)}
+.mail{font-size:14px;color:var(--soft);margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px var(--padR) calc(env(safe-area-inset-bottom,0px) + 24px) var(--pad);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:13px;color:var(--soft);position:relative;z-index:1}
+footer a{text-decoration:none}footer a:hover{color:var(--cream)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="logo" href="../index.html" aria-label="Nobrayn Labs, accueil">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#b8f5d0"/><path d="M9 23V9l14 14V9" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#0a0a0b"/></svg>
+    <span>NOBRAYN <b>LABS</b></span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#jeu">Le jeu</a>
+    <a href="#enjeu">L'enjeu</a>
+    <a href="#concept">Le concept</a>
+    <a href="#but">Le but</a>
+    <a class="back" href="../index.html#apps">← Showroom</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero band" id="top">
+  <div class="bg"><img src="img/hero.jpg" alt="Le village de Petite France vu du ciel : toits de tuiles, canal, château et champs" width="1920" height="1080"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Bientôt sur iPhone et Android</span>
+      <h1 class="split">Petite France</h1>
+      <p class="sub">Le village qu'on voulait raser.</p>
+    </div>
+    <div class="side">
+      <p>Un jeu de village à la française. Rallumez le four du boulanger, faites revivre le bourg maison après maison, et tenez tête au promoteur.</p>
+      <div class="meta"><span>Jeu de village</span><span>3D</span><span>Gratuit</span><span>En français</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="jeu">
+  <div class="wrap two">
+    <div class="txt">
+      <p class="k">Le jeu</p>
+      <h2 class="h2 split">Rallumez le four. Réveillez le village.</h2>
+      <p class="lead rv">Vous reprenez le fournil d'un village oublié. Dix habitants, des ruines, un four éteint. Vous le faites revivre maison après maison, et vous choisissez quels métiers y renaissent.</p>
+      <p class="lead rv">Chaque partie mène à un village différent. Et pendant qu'il grandit, vous percez le secret de la famille de Rocheval.</p>
+      <div class="stats rv">
+        <div><b>3 000</b><span>habitants à atteindre, en partant de 10</span></div>
+        <div><b>5</b><span>chapitres d'une même histoire</span></div>
+        <div><b>20</b><span>métiers à faire renaître</span></div>
+        <div><b>20 min</b><span>par jour environ, à son rythme</span></div>
+      </div>
+    </div>
+    <div class="phone r rv"><img src="img/p1.jpg" alt="Écran du jeu sur téléphone : la boulangerie, le marché et les habitants" loading="lazy" width="640" height="1385"></div>
+  </div>
+</section>
+
+<section class="evo" id="village" aria-label="Le village grandit de 10 à 3 000 habitants">
+  <div class="stick">
+    <div class="imgs">
+      <img src="img/e1.jpg" alt="Le fournil seul au bord de la route" width="1600" height="900">
+      <img src="img/e2.jpg" alt="Un petit village autour de la boulangerie" loading="lazy" width="1600" height="900">
+      <img src="img/e3.jpg" alt="Le bourg avec son église, son marché et ses champs" loading="lazy" width="1600" height="900">
+      <img src="img/e4.jpg" alt="Le grand village avec le château et la forêt" loading="lazy" width="1600" height="900">
+    </div>
+    <p class="top">Faites défiler : le village grandit.</p>
+    <div class="hud band">
+      <div class="count"><span id="cnt">10</span><small>habitants</small></div>
+      <div class="chap">
+        <span class="n" id="chn">Chapitre 1</span>
+        <h3 id="cht">Le fournil rallumé</h3>
+        <p id="chp">Mamie Odette vous confie le four de son défunt mari. Arrive la première lettre du promoteur.</p>
+        <div class="ticks" id="ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="enjeu">
+  <div class="wrap">
+    <div class="two">
+      <div class="txt">
+        <p class="k">L'enjeu</p>
+        <h2 class="h2 split">Un promoteur veut tout raser.</h2>
+        <p class="lead rv">Lucien Vautrin, de la société Vautrin Aménagement, veut racheter les terres pour y faire passer une rocade et une zone commerciale. Il écrit. Souvent. Toujours poliment.</p>
+        <p class="lead rv">Le ton reste tendre et drôle, jamais cynique. Vautrin n'est pas méchant pour le plaisir : c'est un homme pressé.</p>
+      </div>
+      <div class="letter rv">
+        <span class="stamp">Recommandé</span>
+        <h3>Vautrin Aménagement</h3>
+        <p>« Cher boulanger, j'ai appris que vous aviez rallumé un vieux four. Touchant. Je vous rachète la boulangerie le double de sa valeur : pensez à votre avenir. »</p>
+        <p class="sig">L. Vautrin</p>
+      </div>
+    </div>
+    <div class="three">
+      <div class="box rv">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#f2b441" stroke-width="1.6" stroke-linejoin="round"><path d="M4 30h26M7 30V15l10-8 10 8v15"/><path d="M14 30v-8h6v8"/></svg>
+        <h3>Des habitants</h3><p>Un village vivant ne se rase pas. Chaque maison rénovée ramène des familles.</p>
+      </div>
+      <div class="box rv">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#f2b441" stroke-width="1.6" stroke-linejoin="round"><path d="M17 3l4 9v18h-8V12Z"/><path d="M6 30h22M21 18h6v12M13 18H7v12"/></svg>
+        <h3>Un patrimoine restauré</h3><p>Château, église, monuments : il faut les relever pour faire classer le village.</p>
+      </div>
+      <div class="box rv">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#f2b441" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h15l4 4v20H8Z"/><path d="M12 13h10M12 18h10M12 23h5"/><circle cx="23" cy="24" r="2.5"/></svg>
+        <h3>Un vieux secret</h3><p>Six lettres de l'été 1789 parlent d'une charte de 1612 qui protégerait les terres communes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="concept">
+  <div class="wrap">
+    <div class="two">
+      <div class="phone l rv"><img src="img/p3.jpg" alt="Écran du conseil municipal : le moral du village et les métiers nommés" loading="lazy" width="640" height="1385"></div>
+      <div class="txt">
+        <p class="k">Le concept</p>
+        <h2 class="h2 split">Vingt métiers. Huit places.</h2>
+        <p class="lead rv">Le conseil municipal n'a que huit sièges. À vous de choisir qui fait renaître le village. Chaque métier nommé apporte un avantage, et celui qui manque finit toujours par manquer à quelqu'un.</p>
+        <div class="rv">
+          <p style="font-size:14px;color:var(--soft);margin-bottom:10px">Cinq styles de village à découvrir</p>
+          <div class="chips" id="styles" role="group" aria-label="Style de village"></div>
+        </div>
+        <div class="jobs" id="jobs" aria-live="polite"></div>
+        <p class="res" id="res"></p>
+      </div>
+    </div>
+    <p class="nt">Ce que le jeu ne fera jamais</p>
+    <div class="never rv">
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="#d8492f" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>Pas de coffre au hasard.</div>
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="#d8492f" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>Pas de monnaie qui cache le vrai prix.</div>
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="#d8492f" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>Pas de publicité forcée.</div>
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="#d8492f" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>Un imprévu ne se règle jamais en argent réel.</div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="images" aria-label="Images du jeu">
+  <div class="band"><div class="wrap hd">
+    <h2 class="h2 split">En images.</h2>
+    <div class="arrows"><button id="prev" aria-label="Image précédente"><svg viewBox="0 0 18 18" fill="none"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="nextb" aria-label="Image suivante"><svg viewBox="0 0 18 18" fill="none"><path d="M7 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  </div></div>
+  <div class="strip" id="strip" tabindex="0">
+    <figure><img src="img/g1.jpg" alt="La boulangerie, son four à pain et le manège" loading="lazy" width="1280" height="720"><figcaption>La boulangerie et son four</figcaption></figure>
+    <figure><img src="img/g2.jpg" alt="La place de l'église et la terrasse du bistrot" loading="lazy" width="1280" height="720"><figcaption>La place de l'église</figcaption></figure>
+    <figure><img src="img/g3.jpg" alt="Le manège au milieu des maisons" loading="lazy" width="1280" height="720"><figcaption>Le manège</figcaption></figure>
+    <figure><img src="img/g4.jpg" alt="L'église au bord du canal" loading="lazy" width="1280" height="720"><figcaption>Au bord du canal</figcaption></figure>
+    <figure><img src="img/g5.jpg" alt="Le village la nuit, fenêtres éclairées" loading="lazy" width="1280" height="720"><figcaption>La nuit tombe sur le village</figcaption></figure>
+    <figure><img src="img/g6.jpg" alt="Le kiosque et les jardins" loading="lazy" width="1280" height="720"><figcaption>Le kiosque</figcaption></figure>
+    <figure><img src="img/g7.jpg" alt="L'entrée du village et la gare" loading="lazy" width="1280" height="720"><figcaption>L'entrée du village</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec band" id="but">
+  <div class="wrap">
+    <div class="two" style="align-items:start">
+      <div class="txt">
+        <p class="k">Le but</p>
+        <h2 class="h2 split">Un jeu qui aide pour de vrai.</h2>
+      </div>
+      <div class="txt">
+        <p class="lead rv">Les jeux de village rapportent beaucoup, et rien ne revient au réel. L'ambition de Petite France : qu'une part de ses revenus finance la restauration d'un vrai lieu du patrimoine français. Une saison, un lieu.</p>
+        <p class="pill rv"><svg viewBox="0 0 18 18" fill="none" stroke="#f2b441" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v4.5M9 12.5v.2"/></svg><span>C'est un projet. Le partenaire patrimoine est en cours de recherche et aucune convention n'est signée à ce jour. La cagnotte ne démarrera qu'avec lui.</span></p>
+      </div>
+    </div>
+
+    <div class="parts">
+      <div class="part rv"><b>20 %</b><h3>du Pass de saison</h3><p>L'abonnement facultatif du jeu, une fois la boutique ouverte.</p></div>
+      <div class="part rv"><b>10 %</b><h3>des recettes de publicité</h3><p>Des publicités toujours choisies par le joueur, jamais imposées.</p></div>
+      <div class="part rv"><b>100 %</b><h3>du « pain suspendu »</h3><p>Un don de 2 € fait depuis le jeu, reversé en entier.</p></div>
+    </div>
+
+    <div class="est rv">
+      <div class="ctl">
+        <h3>Combien pour le patrimoine ?</h3>
+        <p style="color:var(--text);font-size:15px">Une estimation selon le nombre de joueurs. Notre cap : 10 000 joueurs par jour.</p>
+        <div>
+          <label for="dau">Joueurs actifs par jour <b id="dauv">10 000</b></label>
+          <input type="range" id="dau" min="1000" max="100000" step="1000" value="10000">
+        </div>
+        <div>
+          <p style="font-size:14px;color:var(--soft);margin-bottom:8px">Scénario</p>
+          <div class="seg" id="scen" role="group" aria-label="Scénario">
+            <button data-s="0" aria-pressed="false">Prudent</button><button data-s="1" aria-pressed="true">Central</button><button data-s="2" aria-pressed="false">Optimiste</button>
+          </div>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="big"><span id="om">1 200 €</span><small>pour la cagnotte, par mois</small></div>
+        <div class="rows">
+          <div><span>Par saison de trois mois</span><b id="os">3 600 €</b></div>
+          <div><span>Par an</span><b id="oy">14 400 €</b></div>
+          <div><span>Téléchargements nécessaires par mois</span><b id="od">30 000</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Estimation du 15 novembre 2026, construite sur des hypothèses : rien n'est encore mesuré avec de vrais joueurs. La première version du jeu sera entièrement gratuite, sans boutique ni publicité ; la cagnotte viendra ensuite.</p>
+
+    <div class="rules">
+      <div class="box rv"><h3>Chaque euro publié</h3><p>Reçus, photos et remise filmée : tout ce qui part à la cagnotte sera montré.</p></div>
+      <div class="box rv"><h3>Jamais d'argent liquide</h3><p>Le jeu paiera directement les travaux, sans intermédiaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="next band">
+  <div class="wrap">
+    <div><p class="k">Et après</p><h3>À 3 000 habitants, la gare ouvre une nouvelle ligne.</h3></div>
+    <div class="regs">
+      <div class="rv"><b>Bretagne</b>Port, granite, crêperie</div>
+      <div class="rv"><b>Provence</b>Lavande, mas, marché</div>
+      <div class="rv"><b>Alsace</b>Colombages, marché de Noël</div>
+      <div class="rv"><b>Montagne</b>Chalets, fromagerie</div>
+    </div>
+  </div>
+</section>
+
+<section class="end band">
+  <div class="wrap">
+    <h2 class="split">Le four chauffe.</h2>
+    <p>Petite France arrive sur iPhone et Android. Envie de jouer avant tout le monde ? Les premiers tests commencent début 2027.</p>
+    <div class="btns">
+      <a class="btn m" href="mailto:contact@nobraynlabs.fr?subject=Tester%20Petite%20France">Devenir testeur</a>
+      <a class="btn g" href="../index.html#apps">Retour au showroom</a>
+    </div>
+    <p class="mail">contact@nobraynlabs.fr</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Petite France, un jeu Nobrayn Labs © 2026</span>
+  <nav><a href="support.html">Support</a><a href="confidentialite.html">Confidentialité</a><a href="../mentions-legales.html">Mentions légales</a></nav>
+</footer>
+
+<script src="../js/gsap.min.js"></script>
+<script src="../js/ScrollTrigger.min.js"></script>
+<script src="../js/lenis.min.js"></script>
+<script>
+{
+const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FX=!RM&&!!window.gsap&&!!window.ScrollTrigger;
+const MOB=matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+const fr=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ');
+
+/* ---------- styles de village (données de la bible du jeu) ---------- */
+const STY=[
+ {n:'Fleuri',r:'Beauté au plus haut : les habitants affluent et les loyers montent.',j:[['Paysagiste','Colette','Arbres, jardins et parc : +30 % de beauté'],['Apicultrice','Lili','Loyers +5 %, et +10 % avec la paysagiste'],['Ferronnier','Jacques','Lumières, fontaines, clôtures : +30 % de beauté'],['Cantonnier','Bébert','Rues propres : +3 % de beauté']]},
+ {n:'Gourmand',r:'Beaucoup d\'argent, mais peu de protection en cas de coup dur.',j:[['Boucher-charcutier','Roger','Commandes livrées +50 %'],['Fromagère','Ginette','Lait, œufs, laine et gâteaux +25 %'],['Cafetier','Gégé','Bistrot, guinguette et café du parc +30 %'],['Marchande des quatre saisons','Nadia','Marché +20 %']]},
+ {n:'Sûr',r:'Imprévus maîtrisés et moral au plus haut, avec moins de beauté et d\'argent.',j:[['Pompier','Capitaine Fernand','Le camion rouge éteint les feux et sauve les chats'],['Gendarme','Adjudant Morel','Plus aucun vol, imprévus +25 % de récompense'],['Infirmière','Sœur Agathe','Personne ne tombe malade, +3 % d\'habitants'],['Vétérinaire','Paulette','Bêtes de la ferme +20 %']]},
+ {n:'Patrimoine',r:'Chantiers rapides et grands monuments.',j:[['Tailleur de pierre','Tonin','Chantiers −15 % de temps, monuments +20 % de beauté'],['Notaire','Maître Delorme','Terrains −25 %, trésor des Rocheval +50 %'],['Ferronnier','Jacques','Lumières, fontaines, clôtures : +30 % de beauté'],['Vigneron','Augustin','Fêtes deux fois plus longues, renommée +50 %']]},
+ {n:'Nourricier',r:'La terre, la vigne et l\'eau font vivre tout le village.',j:[['Agriculteur','Gilbert','Grandes cultures +30 %'],['Vigneron','Augustin','Fêtes deux fois plus longues, renommée +50 %'],['Pêcheur','Pierrot','Bords de l\'eau +30 % de beauté'],['Fromagère','Ginette','Lait, œufs, laine et gâteaux +25 %']]}];
+const stEl=$('#styles'),jobs=$('#jobs'),res=$('#res');
+STY.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.setAttribute('aria-pressed',i===0);b.addEventListener('click',()=>pick(i));stEl.appendChild(b);});
+function pick(i){[...stEl.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const s=STY[i];jobs.textContent='';
+  s.j.forEach(j=>{const d=document.createElement('div');d.className='job';const b=document.createElement('b');b.textContent=j[0];const e=document.createElement('em');e.textContent=j[1];const p=document.createElement('p');p.textContent=j[2];d.append(b,e,p);jobs.appendChild(d);});
+  res.textContent='Village '+s.n.toLowerCase()+'. '+s.r;
+  if(FX)gsap.fromTo(jobs.children,{opacity:0,y:14},{opacity:1,y:0,duration:.5,stagger:.06,ease:'power3.out'});}
+pick(0);
+
+/* ---------- estimation de la cagnotte (modèle du 15/11/2026) ---------- */
+const SC=[{c:.06,d:5.04},{c:.12,d:3.0},{c:.20,d:1.65}];let sc=1;
+const dau=$('#dau');
+function est(){const n=+dau.value,m=n*SC[sc].c;$('#dauv').textContent=fr(n);$('#om').textContent=fr(m)+' €';$('#os').textContent=fr(m*3)+' €';$('#oy').textContent=fr(m*12)+' €';$('#od').textContent=fr(Math.round(n*SC[sc].d/1000)*1000);dau.style.setProperty('--f',((n-1000)/99000*100)+'%');}
+dau.addEventListener('input',est);
+$$('#scen button').forEach(b=>b.addEventListener('click',()=>{sc=+b.dataset.s;$$('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));est();}));
+est();
+
+/* ---------- galerie ---------- */
+const strip=$('#strip'),stepW=()=>strip.querySelector('figure').getBoundingClientRect().width+16;
+$('#prev').addEventListener('click',()=>strip.scrollBy({left:-stepW(),behavior:'smooth'}));
+$('#nextb').addEventListener('click',()=>strip.scrollBy({left:stepW(),behavior:'smooth'}));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')strip.scrollBy({left:stepW(),behavior:'smooth'});if(e.key==='ArrowLeft')strip.scrollBy({left:-stepW(),behavior:'smooth'});});
+
+/* ---------- le village qui grandit ---------- */
+const CH=[['Chapitre 1','Le fournil rallumé','Mamie Odette vous confie le four de son défunt mari. Arrive la première lettre du promoteur.'],
+ ['Chapitre 2','Le conseil municipal','Le maire reforme le conseil face au « Grand Projet » de rocade. Vous nommez les premiers métiers.'],
+ ['Chapitre 3','Les lettres d\'Aliénor','La comtesse ouvre le château. Six lettres de 1789 évoquent une charte oubliée.'],
+ ['Chapitre 4','Le cadastre','Vautrin rachète des terrains en douce. Il faut restaurer le patrimoine pour faire classer le village.'],
+ ['Chapitre 5','Le concours','Le jury du « Village de l\'année » arrive. Vautrin tente un dernier coup.']];
+const POP=[10,150,400,1000,2000,3000],imgs=$$('.evo .imgs img'),ticks=$$('#ticks b'),cnt=$('#cnt');let lastC=-1;
+const cl=x=>x<0?0:x>1?1:x;
+function evo(p){const x=cl(p)*5,i=Math.min(4,Math.floor(x)),l=x-i;
+  cnt.textContent=fr(POP[i]+(POP[i+1]-POP[i])*l);
+  if(i!==lastC){lastC=i;$('#chn').textContent=CH[i][0];$('#cht').textContent=CH[i][1];$('#chp').textContent=CH[i][2];}
+  ticks.forEach((t,k)=>t.style.transform='scaleX('+cl(x-k)+')');
+  /* images : e1 → e2 à la fin du ch.1, e2 → e3 à la fin du ch.2, e3 → e4 à la fin du ch.4 */
+  const a=[1,cl((x-.75)/.35),cl((x-1.75)/.35),cl((x-3.75)/.35)];
+  const st=[0,.75,1.75,3.75],sp=[1.1,1.35,2.35,1.25];
+  imgs.forEach((im,k)=>{im.style.opacity=a[k];im.style.transform='scale('+(1.1-.08*cl((x-st[k])/sp[k])).toFixed(4)+')';});}
+evo(0);
+
+/* ---------- poussière de farine dorée ---------- */
+const cv=$('#dust'),cx=cv.getContext('2d');let W=0,H=0,P=[],sv=0;
+function sizeD(){const w=cv.clientWidth,h=cv.clientHeight;if(MOB&&w===W)return;const d=Math.min(devicePixelRatio||1,1.5);W=w;H=h;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+  let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;P=Array.from({length:MOB?46:110},()=>({x:R()*w,y:R()*h,r:.6+R()*1.7,a:.12+R()*.5,vx:(R()-.5)*.14,vy:-.05-R()*.16,g:R()>.3}));}
+function drawD(){cx.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy-sv*.02*p.r;if(p.y<-4)p.y=H+4;if(p.y>H+4)p.y=-4;if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;
+  cx.globalAlpha=p.a;cx.fillStyle=p.g?'#f2b441':'#fbf3e1';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}sv*=.92;}
+sizeD();addEventListener('resize',sizeD);drawD();
+
+if(FX){
+root.classList.add('fx');gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+$$('.split').forEach(el=>{const t=el.textContent.trim();el.setAttribute('aria-label',t);
+  el.innerHTML=t.split(/\s+/).map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<i>'+c+'</i>').join('')+'</span>').join(' ');});
+const lenis=new Lenis({lerp:.11,smoothWheel:true});
+lenis.on('scroll',e=>{sv=Math.max(-60,Math.min(60,e.velocity||0));ScrollTrigger.update();});
+gsap.ticker.add(t=>{lenis.raf(t*1000);drawD();});gsap.ticker.lagSmoothing(0);
+
+/* entrée */
+gsap.from('.hero .bg img',{scale:1.25,duration:2.6,ease:'power3.out'});
+gsap.from('.hero .bg',{opacity:0,duration:1.6,ease:'power2.out'});
+gsap.from('.hero h1 i',{yPercent:110,opacity:0,duration:1.3,ease:'expo.out',stagger:.03,delay:.25});
+gsap.from('.hero .tag,.hero .sub,.hero .side>*',{y:24,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,delay:.6});
+gsap.to('.hero .bg img',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero .wrap',{y:-50,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'70% top',scrub:true}});
+
+/* le village suit le défilement, sur ordinateur comme sur téléphone */
+ScrollTrigger.create({trigger:'#village',start:'top top',end:'bottom bottom',onUpdate:s=>evo(s.progress)});
+gsap.from('.evo .hud,.evo .top',{opacity:0,scrollTrigger:{trigger:'#village',start:'top 60%',end:'top top',scrub:true}});
+
+/* apparitions : durée calée sur la vitesse du défilement */
+const vd=(s,b)=>gsap.utils.clamp(.2,b,b*1300/(Math.abs(s.getVelocity())+1300));
+$$('.split').filter(h=>!h.closest('.hero')).forEach(h=>{const ch=h.querySelectorAll('i');gsap.set(ch,{yPercent:110,opacity:0});
+  ScrollTrigger.create({trigger:h,start:'top 90%',once:true,onEnter:s=>{const d=vd(s,1.1);gsap.to(ch,{yPercent:0,opacity:1,duration:d,ease:'expo.out',stagger:d*.018,overwrite:true});}});});
+$$('.rv').forEach(el=>{gsap.set(el,{opacity:0,y:MOB?26:50});
+  ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:s=>gsap.to(el,{opacity:1,y:0,duration:vd(s,MOB?.75:1.2),ease:'expo.out',overwrite:'auto'})});});
+if(!MOB)$$('.phone').forEach(p=>gsap.fromTo(p,{yPercent:8},{yPercent:-8,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}}));
+
+const nav=$('#nav');let lastY=0;
+lenis.on('scroll',e=>{const y=e.scroll;if(y>lastY+2&&y>300)nav.classList.add('hide');if(y<lastY-2)nav.classList.remove('hide');lastY=y;});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis.scrollTo(t,{duration:1.2});}));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}else if(!RM){const go=()=>{drawD();requestAnimationFrame(go);};requestAnimationFrame(go);}
+}
+</script>
+</body>
+</html>
