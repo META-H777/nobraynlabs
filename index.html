@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nobrayn Labs</title>
-<meta name="description" content="Nobrayn Labs. Penser, imaginer, rêver, créer. Jeux et applications pour iPhone et Android.">
+<meta name="description" content="Nobrayn Labs crée des apps et des solutions sur mesure, ainsi que ses propres jeux, pour iPhone et Android. Devis sur demande.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,8 +72,8 @@ section{position:relative;z-index:1}
 .glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 50%,rgba(184,245,208,.07),transparent 70%)}
 
 /* boutons façon Tesla */
-.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-width:220px;text-decoration:none;font-weight:500;font-size:15px;padding:13px 24px;border-radius:8px;transition:background .3s,color .3s}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500;font-size:14px;padding:9px 18px;border-radius:7px;white-space:nowrap;transition:background .3s,color .3s}
 .btn.m{background:#f4f4f4;color:#171a20}
 .btn.m:hover{background:var(--mint)}
 .btn.g{background:rgba(255,255,255,.12);color:#fff}
@@ -83,6 +83,7 @@ section{position:relative;z-index:1}
 .hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + clamp(110px,17vh,170px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(36px,7vh,70px))}
 .hero h1{font-size:clamp(38px,5.6vw,84px);letter-spacing:-.03em}
 .hero .sub{margin-top:14px;font-size:clamp(16px,1.3vw,19px);color:var(--text)}
+.hero .sub2{margin-top:6px;font-size:clamp(14px,1.05vw,16px);color:var(--soft)}
 .hero .sub u{text-decoration:none;border-bottom:1px solid var(--mint)}
 .hero .bot{display:grid;gap:26px;justify-items:center}
 .hint{font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -194,11 +195,13 @@ textarea{min-height:120px;resize:vertical}
 .chips label{display:block;cursor:pointer;color:#fff;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:9px 14px;transition:all .2s}
 .chips label:has(input:checked){background:#f4f4f4;border-color:#f4f4f4;color:#171a20}
 .chips label:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text);cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;padding:0;border:0;flex:none;accent-color:#b8f5d0}
 .send{justify-self:start;font:500 15px Inter,sans-serif;background:#f4f4f4;color:#171a20;border:0;border-radius:8px;padding:14px 26px;min-width:220px;cursor:pointer;transition:background .3s}
 .send:hover{background:var(--mint)}
 .ok{font-size:15px;color:var(--mint)}
 @media(max-width:860px){.route{grid-template-columns:1fr;gap:32px;padding-left:66px}.route::before{left:23px;right:auto;top:0;bottom:0;width:1px;height:auto}.route::after{left:23px;top:0;width:1px;height:calc(var(--p)*100%)}.token{left:16px;margin-left:0;top:calc(var(--p)*100%);margin-top:-7px}.st .dot{position:absolute;left:-66px;top:-8px}.st h3{margin-top:0}.form{grid-template-columns:1fr}}
-@media(max-width:520px){.row2{grid-template-columns:1fr}.btn,.send{min-width:0;width:100%}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.send{min-width:0;width:100%}.btn{font-size:13px;padding:9px 14px}}
 
 /* contact */
 .contact{min-height:100svh;display:grid;align-content:space-between}
@@ -237,9 +240,9 @@ textarea{min-height:120px;resize:vertical}
   </a>
   <nav class="links" aria-label="Sections">
     <a href="#labo">Le labo</a>
-    <a href="#apps">Nos apps</a>
+    <a href="#apps">Showroom</a>
     <a href="#collab">Collaborations</a>
-    <a href="#idee">Votre idée</a>
+    <a href="#idee">Sur mesure</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -247,9 +250,9 @@ textarea{min-height:120px;resize:vertical}
 <div class="menu" id="menu" aria-hidden="true">
   <button class="x" id="close">Fermer</button>
   <a href="#labo">Le labo</a>
-  <a href="#apps">Nos apps</a>
+  <a href="#apps">Showroom</a>
   <a href="#collab">Collaborations</a>
-  <a href="#idee">Votre idée</a>
+  <a href="#idee">Sur mesure</a>
   <a href="#contact">Contact</a>
   <p>contact@nobraynlabs.fr</p>
 </div>
@@ -260,12 +263,13 @@ textarea{min-height:120px;resize:vertical}
   <div class="wrap">
     <h1 class="split">Penser. Imaginer. Rêver. Créer.</h1>
     <p class="sub">La créativité n'a <u>aucune limite</u>.</p>
+    <p class="sub2">Apps et solutions sur mesure, selon votre besoin.</p>
   </div>
   <div></div>
   <div class="bot">
     <div class="btns">
-      <a class="btn m" href="#apps">Découvrir nos apps</a>
-      <a class="btn g" href="#idee">Proposer une idée</a>
+      <a class="btn m" href="#idee">Proposer une idée</a>
+      <a class="btn g" href="#apps">Découvrir nos apps</a>
     </div>
     <div class="hint"><i></i>Défiler</div>
   </div>
@@ -306,8 +310,8 @@ textarea{min-height:120px;resize:vertical}
 <section class="apps band" id="apps">
   <div class="wrap">
     <div class="head">
-      <h2 class="split">Nos apps</h2>
-      <p>Des jeux d'abord. Puis bien plus. Chaque app est un monde.</p>
+      <h2 class="split">Showroom</h2>
+      <p>Nos créations. Chaque app est un monde. D'autres arrivent bientôt.</p>
     </div>
     <div class="cards">
       <article class="card pf">
@@ -382,7 +386,7 @@ textarea{min-height:120px;resize:vertical}
 
       <a class="card you" href="#idee">
         <h3>Et la vôtre ?</h3>
-        <div class="row"><p>Une idée d'app ? Le labo est ouvert.</p><span class="plus"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+        <div class="row"><p>Une app sur mesure pour votre besoin. Demandez un devis.</p><span class="plus"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
       </a>
     </div>
   </div>
@@ -423,37 +427,49 @@ textarea{min-height:120px;resize:vertical}
 <section class="idea band" id="idee">
   <div class="wrap">
     <div class="head">
-      <h2 class="split">Votre idée. Notre labo.</h2>
-      <p>De la première phrase au premier téléchargement.</p>
+      <h2 class="split">Votre app sur mesure.</h2>
+      <p>On crée des apps et des solutions sur mesure, selon votre besoin. Un questionnaire, et on vous rappelle avec un devis.</p>
     </div>
     <div class="route" id="route">
       <div class="token"></div>
-      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4Z"/></svg></div><h3>Racontez</h3><p>À qui elle sert. Ce qu'elle change.</p></div>
-      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/></svg></div><h3>Explorons</h3><p>On cherche ce qui la rend unique.</p></div>
-      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div><h3>Construisons</h3><p>Écrans, univers, code. Version après version.</p></div>
-      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c2-6 6-11 14-14-1 8-6 12-12 14Z"/><path d="M9 15l-3 3"/></svg></div><h3>Lançons</h3><p>App Store et Google Play.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12v18H6Z"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg></div><h3>Questionnaire</h3><p>Deux minutes pour décrire votre besoin.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div><h3>Échange</h3><p>On vous rappelle pour affiner le projet.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6Z"/><path d="M9 13l2 2 4-4" stroke-linecap="round"/></svg></div><h3>Devis</h3><p>Un prix clair, adapté à votre projet.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c2-6 6-11 14-14-1 8-6 12-12 14Z"/><path d="M9 15l-3 3"/></svg></div><h3>Création</h3><p>On construit, vous suivez. Jusqu'à la mise en ligne.</p></div>
     </div>
 
-    <div class="form">
+    <div class="form" id="devis">
       <div class="lead">
-        <h3>Parlez-nous de votre idée.</h3>
-        <p>Trois phrases suffisent.</p>
-        <p>Ou écrivez à <a href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a></p>
+        <h3>Demander un devis.</h3>
+        <p>App mobile, jeu, outil métier ou idée encore floue : décrivez votre besoin, on vous rappelle.</p>
+        <p>Une question avant ? <a href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a></p>
       </div>
       <form id="f" novalidate>
         <div class="row2">
-          <label for="fn">Nom<input id="fn" name="nom" autocomplete="name" required></label>
-          <label for="fe">E-mail<input id="fe" name="email" type="email" autocomplete="email" required></label>
+          <label for="fn">Nom et prénom *<input id="fn" name="nom" autocomplete="name" required></label>
+          <label for="fs">Entreprise<input id="fs" name="societe" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label for="ft">Téléphone *<input id="ft" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label for="fe">E-mail *<input id="fe" name="email" type="email" autocomplete="email" required></label>
         </div>
         <fieldset class="chips">
-          <legend>C'est plutôt</legend>
-          <label><input type="radio" name="type" value="Un jeu" checked><span>Un jeu</span></label>
-          <label><input type="radio" name="type" value="Une application"><span>Une application</span></label>
-          <label><input type="radio" name="type" value="Une collaboration"><span>Une collaboration</span></label>
-          <label><input type="radio" name="type" value="Autre chose"><span>Autre chose</span></label>
+          <legend>Votre projet</legend>
+          <label><input type="radio" name="type" value="Application mobile" checked><span>Application mobile</span></label>
+          <label><input type="radio" name="type" value="Jeu"><span>Jeu</span></label>
+          <label><input type="radio" name="type" value="Outil sur mesure"><span>Outil sur mesure</span></label>
+          <label><input type="radio" name="type" value="Collaboration"><span>Collaboration</span></label>
+          <label><input type="radio" name="type" value="Autre"><span>Autre</span></label>
         </fieldset>
-        <label for="fm">Votre idée<textarea id="fm" name="idee" placeholder="Et si une app…" required></textarea></label>
-        <button class="send" type="submit">Envoyer</button>
+        <fieldset class="chips">
+          <legend>Délai souhaité</legend>
+          <label><input type="radio" name="delai" value="Dès que possible"><span>Dès que possible</span></label>
+          <label><input type="radio" name="delai" value="1 à 3 mois" checked><span>1 à 3 mois</span></label>
+          <label><input type="radio" name="delai" value="Plus de 3 mois"><span>Plus de 3 mois</span></label>
+        </fieldset>
+        <label for="fm">Votre besoin *<textarea id="fm" name="besoin" placeholder="À qui s'adresse l'app, ce qu'elle doit faire…" required></textarea></label>
+        <label class="ck" for="fc"><input id="fc" type="checkbox" required><span>J'accepte d'être recontacté par Nobrayn Labs au sujet de ma demande.</span></label>
+        <button class="send" type="submit">Envoyer ma demande</button>
         <p class="ok" id="ok" hidden></p>
       </form>
     </div>
@@ -468,7 +484,7 @@ textarea{min-height:120px;resize:vertical}
   </div>
   <div class="wrap" style="width:100%">
     <div class="cinfo">
-      <div><h4>Le studio</h4><p>Nobrayn Labs. Jeux et applications pour iPhone et Android. Auvergne, France.</p></div>
+      <div><h4>Le studio</h4><p>Nobrayn Labs. Apps, jeux et solutions sur mesure pour iPhone et Android. Auvergne, France.</p></div>
       <div><h4>Petite France</h4><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
       <div><h4>Le site</h4><a href="mentions-legales.html">Mentions légales</a><a href="#top">Retour en haut</a></div>
     </div>
@@ -488,7 +504,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FX=!RM&&!!window.gsap&&!!window.ScrollTrigger;
 const fine=matchMedia('(pointer: fine)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-if(FX){root.classList.add('fx');gsap.registerPlugin(ScrollTrigger);}
+if(FX){root.classList.add('fx');gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});}
 
 $$('.split').forEach(el=>{const t=el.textContent.trim();el.setAttribute('aria-label',t);
   el.innerHTML=t.split(/\s+/).map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<i>'+c+'</i>').join('')+'</span>').join(' ');});
@@ -549,12 +565,14 @@ function initGL(){
 gl=initGL();
 }
 
-$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('#ok');
-  const n=f.nom.value.trim(),m=f.email.value.trim(),i=f.idee.value.trim(),ty=f.querySelector('input[name=type]:checked').value;
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('#ok'),v=n=>(f[n].value||'').trim();
+  const r=x=>f.querySelector('input[name='+x+']:checked').value,tel=v('tel').replace(/[^\d+]/g,'');
   ok.hidden=false;
-  if(!n||!i||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Il manque votre nom, un e-mail valide ou votre idée.';return;}
-  location.href='mailto:contact@nobraynlabs.fr?subject='+encodeURIComponent('Idée pour le labo : '+ty)+'&body='+encodeURIComponent('Nom : '+n+'\nE-mail : '+m+'\nType : '+ty+'\n\n'+i);
-  ok.textContent='Votre messagerie s\'ouvre avec le message prêt. Sinon, écrivez à contact@nobraynlabs.fr.';});
+  if(!v('nom')||!v('besoin')||tel.length<10||!/^\S+@\S+\.\S+$/.test(v('email'))){ok.textContent='Merci d\'indiquer votre nom, un téléphone, un e-mail valide et votre besoin.';return;}
+  if(!$('#fc').checked){ok.textContent='Cochez la case pour que l\'on puisse vous recontacter.';return;}
+  const body=['Nom : '+v('nom'),'Entreprise : '+(v('societe')||'-'),'Téléphone : '+v('tel'),'E-mail : '+v('email'),'Projet : '+r('type'),'Délai : '+r('delai'),'','Besoin :',v('besoin')].join('\n');
+  location.href='mailto:contact@nobraynlabs.fr?subject='+encodeURIComponent('Demande de devis : '+r('type'))+'&body='+encodeURIComponent(body);
+  ok.textContent='Votre messagerie s\'ouvre avec la demande prête. Envoyez-la, on vous rappelle. Sinon, écrivez à contact@nobraynlabs.fr.';});
 
 const menu=$('#menu'),burger=$('#burger');
 const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);};
