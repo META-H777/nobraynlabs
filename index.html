@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nobrayn Labs</title>
+<meta name="description" content="Nobrayn Labs. Penser, imaginer, rêver, créer. Jeux et applications pour iPhone et Android.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : sobre et sûr de lui, à la Tesla ; peu de mots, de l'espace
+   IDEA un seul ciel : la même matière (9 000 particules) traverse tout le site et prend la forme de chaque verbe
+   PICTURE cerveau, nœud, étincelle, galaxie, briques, poussière d'étoiles, puis retour au cerveau au contact
+   COLOUR nuit #0a0a0b partout, blanc, menthe #b8f5d0 en lumière ; aucune coupure de fond
+   TYPE Inter Tight 500 + Inter
+   LAYOUT hero centré façon Tesla : titre en haut, cerveau au centre, boutons en bas ; même chose au téléphone */
+:root{color-scheme:dark;--night:#0a0a0b;--glass:rgba(18,18,20,.82);--mint:#b8f5d0;--soft:#a6a6ad;--text:#d9d9de;--line:rgba(255,255,255,.12);--pad:max(5vw,16px,env(safe-area-inset-left,0px));--padR:max(5vw,16px,env(safe-area-inset-right,0px));--disp:"Inter Tight",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0}
+p{margin:0}
+.band{padding-left:var(--pad);padding-right:var(--padR)}
+.wrap{max-width:1240px;margin-inline:auto}
+::selection{background:var(--mint);color:var(--night)}
+section{position:relative;z-index:1}
+
+/* préchargement */
+.pre{display:none}
+.fx .pre{display:flex;position:fixed;inset:0;z-index:90;background:var(--night);flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.pre .pn{font-family:var(--disp);font-weight:500;font-size:20px;letter-spacing:.01em;color:#fff}
+.pre .pb{width:min(240px,60vw);height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.pre .pb i{display:block;height:100%;width:0;background:var(--mint)}
+.pre .pc{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+
+/* fondu de navigation */
+.curtain{position:fixed;inset:0;z-index:80;background:var(--night);opacity:0;pointer-events:none}
+
+/* curseur */
+.cur,.cur2{display:none}
+@media(pointer:fine){.fx .cur,.fx .cur2{display:block;position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:50%}
+.fx .cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--mint)}
+.fx .cur2{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid rgba(184,245,208,.45);transition:width .3s,height .3s,margin .3s,background .3s}
+.fx .cur2.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(184,245,208,.1)}}
+
+/* navigation */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) var(--padR) 16px var(--pad);transition:transform .5s}
+.nav.hide{transform:translateY(-110%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.02em}
+.logo svg{width:26px;height:26px}
+.logo b{font-weight:400;opacity:.65}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;font-size:14px;font-weight:500;padding:9px 14px;border-radius:8px;transition:background .25s}
+.links a:hover{background:rgba(255,255,255,.1)}
+.burger{display:none;font:500 14px Inter,sans-serif;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:75;background:#0a0a0b;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:80px var(--padR) 40px var(--pad)}
+.menu.open{opacity:1;visibility:visible}
+.menu a{font-family:var(--disp);font-weight:500;font-size:clamp(34px,9vw,52px);letter-spacing:-.025em;text-decoration:none;line-height:1.2;transform:translateY(16px);opacity:0;transition:transform .6s,opacity .6s}
+.menu.open a{transform:none;opacity:1}
+.menu.open a:nth-of-type(2){transition-delay:.05s}.menu.open a:nth-of-type(3){transition-delay:.1s}.menu.open a:nth-of-type(4){transition-delay:.15s}.menu.open a:nth-of-type(5){transition-delay:.2s}
+.menu .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:var(--padR);font:500 14px Inter,sans-serif;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:8px;padding:10px 16px}
+.menu p{margin-top:28px;color:var(--soft)}
+@media(max-width:860px){.links{display:none}.burger{display:block}}
+
+/* scène */
+.gl{position:fixed;inset:0;z-index:0;pointer-events:none}
+.gl canvas{width:100%;height:100%;display:block}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 50%,rgba(184,245,208,.07),transparent 70%)}
+
+/* boutons façon Tesla */
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:220px;text-decoration:none;font-weight:500;font-size:15px;padding:13px 24px;border-radius:8px;transition:background .3s,color .3s}
+.btn.m{background:#f4f4f4;color:#171a20}
+.btn.m:hover{background:var(--mint)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}
+.btn.g:hover{background:rgba(255,255,255,.22)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + clamp(110px,17vh,170px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(36px,7vh,70px))}
+.hero h1{font-size:clamp(38px,5.6vw,84px);letter-spacing:-.03em}
+.hero .sub{margin-top:14px;font-size:clamp(16px,1.3vw,19px);color:var(--text)}
+.hero .sub u{text-decoration:none;border-bottom:1px solid var(--mint)}
+.hero .bot{display:grid;gap:26px;justify-items:center}
+.hint{font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:1px;height:30px;background:linear-gradient(var(--mint),transparent)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w i{display:inline-block;font-style:normal}
+
+/* quatre verbes */
+.dims{height:100svh;overflow:hidden}
+.dims .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:40px;padding-block:110px 60px}
+.dlist{display:grid;gap:56px}
+.dim h2{font-size:clamp(52px,7.4vw,120px);letter-spacing:-.04em;font-weight:500}
+.dim h3{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.01em;margin:20px 0 10px;color:var(--mint)}
+.dim p{color:var(--text);max-width:36ch;font-size:clamp(16px,1.1vw,17px)}
+.fx .dlist{position:relative;height:min(420px,52svh)}
+.fx .dim{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);visibility:hidden}
+.fx .dim.on{visibility:visible}
+.rail{display:none}
+.fx .rail{display:grid;gap:16px;justify-items:end}
+.rail span{font-size:14px;color:var(--soft);display:flex;gap:12px;align-items:center;transition:color .3s}
+.rail span::after{content:"";width:20px;height:1px;background:currentColor;transition:width .4s}
+.rail span.on{color:#fff}.rail span.on::after{width:52px;background:var(--mint)}
+.dkick{position:absolute;left:var(--pad);top:calc(env(safe-area-inset-top,0px) + 86px);font-size:14px;color:var(--soft)}
+html:not(.fx) .dims{height:auto}
+@media(max-width:860px){.dims .wrap{grid-template-columns:1fr;align-items:end;padding-bottom:44px}.fx .dlist{height:280px}.fx .rail{position:absolute;right:var(--padR);top:calc(env(safe-area-inset-top,0px) + 84px);gap:10px}.rail span{font-size:13px}.rail span.on::after{width:30px}.dkick{display:none}.dim h3{margin:12px 0 8px}}
+
+/* bandeau */
+.marq{overflow:hidden;padding-block:clamp(30px,5vw,60px);position:relative;z-index:1;}
+.mrow{display:flex;white-space:nowrap;will-change:transform}
+.mrow span{flex:none;font-family:var(--disp);font-weight:500;font-size:clamp(54px,9vw,140px);letter-spacing:-.04em;line-height:1;padding-right:.4em;display:flex;align-items:center;gap:.4em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.mrow span:nth-child(4n+1){color:#fff;-webkit-text-stroke:0}
+.mrow span svg{width:.28em;height:.28em;flex:none}
+
+/* titres de section */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(36px,6vh,64px)}
+.head h2{font-size:clamp(44px,6vw,92px);letter-spacing:-.035em}
+.head p{font-size:clamp(16px,1.3vw,19px);color:var(--text);max-width:34ch;justify-self:end}
+@media(max-width:700px){.head{grid-template-columns:1fr;gap:14px}.head p{justify-self:start}}
+
+/* apps */
+.apps .wrap{padding-block:clamp(90px,14vh,150px) clamp(40px,8vh,90px)}
+.cards{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px}
+.card{border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);background:var(--glass)}
+.card .art{position:relative;overflow:hidden;aspect-ratio:16/10}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:22px 24px 24px;display:grid;gap:10px}
+.card h3{font-size:clamp(28px,2.6vw,40px)}
+.card p{font-size:16px;color:var(--text);max-width:44ch}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mint);justify-self:start}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.25}}
+.pf{grid-row:span 2}
+.pf .art{aspect-ratio:auto;flex:1;min-height:300px}
+.pf .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--soft);margin-top:4px}
+.pf .meta a{color:#fff;text-decoration-color:var(--mint);text-underline-offset:3px}
+.cbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.cbtn .btn{min-width:180px}
+.inc .art{aspect-ratio:16/9}
+.you{padding:24px;justify-content:space-between;gap:20px;min-height:220px;transition:border-color .4s,background .4s}
+.you:hover{border-color:var(--mint);background:rgba(184,245,208,.06)}
+.you .row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.you .plus{width:56px;height:56px;border-radius:50%;border:1px solid var(--mint);color:var(--mint);display:grid;place-items:center;flex:none}
+.you .plus svg{width:22px;height:22px;transition:transform .5s}
+.you:hover .plus svg{transform:rotate(90deg)}
+.smoke{animation:rise 4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.smoke:nth-of-type(2){animation-delay:-1.3s}.smoke:nth-of-type(3){animation-delay:-2.6s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.85}100%{transform:translateY(-70px) scale(1.6);opacity:0}}
+.bub{animation:bub 3.2s ease-in infinite;transform-box:fill-box}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.pf{grid-row:auto}.pf .art{aspect-ratio:3/2;flex:none;min-height:0}}
+
+/* collaborations */
+.collab .wrap{padding-block:clamp(90px,14vh,150px)}
+.collab .halo{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(184,245,208,.10),transparent);pointer-events:none}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.co{padding:26px 22px;display:grid;gap:12px;align-content:start;border:1px solid var(--line);border-radius:20px;background:var(--glass);transition:border-color .4s,transform .4s}
+.co:hover{border-color:rgba(184,245,208,.5);transform:translateY(-4px)}
+.co svg{width:40px;height:40px;margin-bottom:8px}
+.co h3{font-size:22px;letter-spacing:-.02em}
+.co p{font-size:15px;color:var(--text)}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+
+/* votre idée */
+.idea .wrap{padding-block:clamp(90px,14vh,150px)}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(48px,8vh,90px);--p:0}
+.route::before{content:"";position:absolute;left:0;right:0;top:23px;height:1px;background:var(--line)}
+.route::after{content:"";position:absolute;left:0;top:23px;height:1px;width:calc(var(--p)*100%);background:var(--mint)}
+.token{position:absolute;top:16px;left:calc(var(--p)*100%);width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--mint);z-index:2;box-shadow:0 0 0 6px rgba(184,245,208,.15),0 0 24px rgba(184,245,208,.6)}
+.st{display:grid;gap:8px;position:relative;z-index:1}
+.st .dot{width:46px;height:46px;border-radius:50%;background:var(--night);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);transition:all .4s}
+.st .dot svg{width:20px;height:20px}
+.st.on .dot{border-color:var(--mint);color:var(--mint)}
+.st h3{font-size:22px;margin-top:10px}
+.st p{color:var(--soft);font-size:15px;max-width:28ch}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,52px)}
+.form h3{font-size:clamp(30px,3vw,44px)}
+.form .lead p{color:var(--text);margin-top:14px;max-width:32ch}
+.form .lead a{color:var(--mint)}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,textarea{font:16px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 15px;width:100%;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--mint)}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.chips legend{font-size:14px;color:var(--soft);margin-bottom:6px;padding:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:block;cursor:pointer;color:#fff;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:9px 14px;transition:all .2s}
+.chips label:has(input:checked){background:#f4f4f4;border-color:#f4f4f4;color:#171a20}
+.chips label:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
+.send{justify-self:start;font:500 15px Inter,sans-serif;background:#f4f4f4;color:#171a20;border:0;border-radius:8px;padding:14px 26px;min-width:220px;cursor:pointer;transition:background .3s}
+.send:hover{background:var(--mint)}
+.ok{font-size:15px;color:var(--mint)}
+@media(max-width:860px){.route{grid-template-columns:1fr;gap:32px;padding-left:66px}.route::before{left:23px;right:auto;top:0;bottom:0;width:1px;height:auto}.route::after{left:23px;top:0;width:1px;height:calc(var(--p)*100%)}.token{left:16px;margin-left:0;top:calc(var(--p)*100%);margin-top:-7px}.st .dot{position:absolute;left:-66px;top:-8px}.st h3{margin-top:0}.form{grid-template-columns:1fr}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.btn,.send{min-width:0;width:100%}}
+
+/* contact */
+.contact{min-height:100svh;display:grid;align-content:space-between}
+.contact .wrap{width:100%;padding-block:clamp(100px,16vh,170px) 0}
+.contact .k{color:var(--soft);font-size:16px}
+.contact h2{font-size:clamp(44px,6vw,92px);letter-spacing:-.035em;margin-top:10px;max-width:11ch}
+.mail{display:inline-block;margin-top:28px;font-family:var(--disp);font-weight:500;font-size:clamp(24px,3.4vw,48px);letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--mint),var(--mint)) 0 100%/0 1px no-repeat;transition:background-size .7s cubic-bezier(.77,0,.18,1),color .3s;padding-bottom:6px}
+.mail:hover{background-size:100% 1px;color:var(--mint)}
+.cinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:28px;border-top:1px solid var(--line);margin-top:clamp(60px,12vh,140px)}
+.cinfo h4{margin:0 0 8px;font:500 14px Inter,sans-serif;color:var(--soft)}
+.cinfo p,.cinfo a{font-size:15px;color:var(--text)}
+.cinfo a{display:block;text-decoration:none;padding:3px 0}
+.cinfo a:hover{color:var(--mint)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);font-size:13px;color:var(--soft)}
+@media(max-width:700px){.cinfo{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="pre" aria-hidden="true">
+  <div class="pn">Nobrayn Labs</div>
+  <div class="pb"><i></i></div>
+  <div class="pc">0</div>
+</div>
+<div class="curtain" aria-hidden="true"></div>
+<div class="cur"></div><div class="cur2"></div>
+<div class="glow" aria-hidden="true"></div>
+<div class="gl" aria-hidden="true"><canvas id="gl"></canvas></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Nobrayn Labs, accueil">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#b8f5d0"/><path d="M9 23V9l14 14V9" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#0a0a0b"/></svg>
+    <span>NOBRAYN <b>LABS</b></span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#labo">Le labo</a>
+    <a href="#apps">Nos apps</a>
+    <a href="#collab">Collaborations</a>
+    <a href="#idee">Votre idée</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="x" id="close">Fermer</button>
+  <a href="#labo">Le labo</a>
+  <a href="#apps">Nos apps</a>
+  <a href="#collab">Collaborations</a>
+  <a href="#idee">Votre idée</a>
+  <a href="#contact">Contact</a>
+  <p>contact@nobraynlabs.fr</p>
+</div>
+
+<main id="top">
+
+<section class="hero band" id="hero">
+  <div class="wrap">
+    <h1 class="split">Penser. Imaginer. Rêver. Créer.</h1>
+    <p class="sub">La créativité n'a <u>aucune limite</u>.</p>
+  </div>
+  <div></div>
+  <div class="bot">
+    <div class="btns">
+      <a class="btn m" href="#apps">Découvrir nos apps</a>
+      <a class="btn g" href="#idee">Proposer une idée</a>
+    </div>
+    <div class="hint"><i></i>Défiler</div>
+  </div>
+</section>
+
+<section class="dims band" id="labo" aria-label="Le labo en quatre verbes">
+  <p class="dkick">Le labo, en quatre verbes</p>
+  <div class="wrap">
+    <div class="dlist">
+      <article class="dim">
+        <h2 class="split">Penser</h2>
+        <h3>Tout commence par une question.</h3>
+        <p>Et si ? Pourquoi pas ? Chaque app naît d'une question que personne n'avait posée comme ça.</p>
+      </article>
+      <article class="dim">
+        <h2 class="split">Imaginer</h2>
+        <h3>Une étincelle suffit.</h3>
+        <p>Un souvenir, une envie, un détail du quotidien. On laisse l'idée prendre toute la place.</p>
+      </article>
+      <article class="dim">
+        <h2 class="split">Rêver</h2>
+        <h3>Sans limite.</h3>
+        <p>Plus grand, plus beau, plus drôle que prévu. Le rêve fixe le cap. Toujours.</p>
+      </article>
+      <article class="dim">
+        <h2 class="split">Créer</h2>
+        <h3>Du rêve à votre poche.</h3>
+        <p>Design, 3D, code. Une vraie app pour iPhone et Android, peaufinée jusqu'au dernier pixel.</p>
+      </article>
+    </div>
+    <div></div>
+    <div class="rail" aria-hidden="true"><span class="on">Penser</span><span>Imaginer</span><span>Rêver</span><span>Créer</span></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="mrow" id="mrow"></div></div>
+
+<section class="apps band" id="apps">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="split">Nos apps</h2>
+      <p>Des jeux d'abord. Puis bien plus. Chaque app est un monde.</p>
+    </div>
+    <div class="cards">
+      <article class="card pf">
+        <div class="art">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" aria-label="Illustration : le village de Petite France et sa boulangerie">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".55" stop-color="#c8714f"/><stop offset="1" stop-color="#f6c58f"/></linearGradient>
+              <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8f6a"/><stop offset="1" stop-color="#5f7552"/></linearGradient>
+              <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6e45"/><stop offset="1" stop-color="#3c5636"/></linearGradient>
+              <pattern id="stripe" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#c9433a"/><rect x="14" width="14" height="10" fill="#f6ead6"/></pattern>
+              <radialGradient id="win" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#f3a64f"/></radialGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#sky)"/>
+            <g fill="#fff"><circle cx="60" cy="40" r="1.4"/><circle cx="160" cy="24" r="1"/><circle cx="250" cy="56" r="1.2"/><circle cx="360" cy="30" r="1"/><circle cx="520" cy="46" r="1.4"/><circle cx="430" cy="16" r="1"/></g>
+            <circle cx="470" cy="118" r="40" fill="#ffd9a8" opacity=".9"/><circle cx="470" cy="118" r="64" fill="#ffd9a8" opacity=".18"/>
+            <path d="M0 238C110 196 210 214 310 204S500 176 600 200V400H0Z" fill="url(#h1)"/>
+            <path d="M0 290C130 252 250 278 380 262S530 250 600 246V400H0Z" fill="url(#h2)"/>
+            <rect x="96" y="160" width="42" height="122" fill="#e7d3b3"/><rect x="96" y="160" width="12" height="122" fill="#c9b493"/>
+            <path d="M92 162L117 92 142 162Z" fill="#3e5070"/><path d="M92 162L117 92 117 162Z" fill="#2f3e5a"/>
+            <rect x="115" y="78" width="4" height="16" fill="#3e5070"/><rect x="109" y="83" width="16" height="3" fill="#3e5070"/>
+            <circle cx="117" cy="186" r="9" fill="#f6ead6" stroke="#3e5070" stroke-width="2"/><path d="M117 186v-6M117 186h4" stroke="#3e5070" stroke-width="1.6"/>
+            <rect x="138" y="212" width="70" height="70" fill="#e7d3b3"/><path d="M132 214L170 188 214 214Z" fill="#a9493a"/>
+            <path d="M110 282v-26a7 7 0 0 1 14 0v26Z" fill="#ffcf7a"/>
+            <path d="M138 196Q210 236 262 214" stroke="#3b2618" stroke-width="1.2" fill="none"/>
+            <g><path d="M150 203l5 12 5-10Z" fill="#2f4f9e"/><path d="M172 213l5 12 5-10Z" fill="#f6ead6"/><path d="M194 219l5 12 5-10Z" fill="#c9433a"/><path d="M216 221l5 12 5-10Z" fill="#2f4f9e"/><path d="M238 219l5 11 5-10Z" fill="#f6ead6"/></g>
+            <rect x="250" y="222" width="168" height="118" fill="#f1e4cc"/><rect x="250" y="222" width="20" height="118" fill="#d8c6a6"/>
+            <path d="M238 226L334 168 430 226Z" fill="#a9493a"/><path d="M238 226L334 168 334 226Z" fill="#8c3a2d"/>
+            <rect x="378" y="174" width="20" height="36" fill="#8c3a2d"/>
+            <g fill="#f3efe8"><circle class="smoke" cx="388" cy="164" r="9"/><circle class="smoke" cx="392" cy="160" r="8"/><circle class="smoke" cx="384" cy="166" r="7"/></g>
+            <rect x="276" y="232" width="116" height="22" rx="3" fill="#2b1a10"/>
+            <text x="334" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#ffd27a" letter-spacing="2">BOULANGERIE</text>
+            <rect x="258" y="264" width="152" height="20" fill="url(#stripe)"/>
+            <g fill="#f6ead6"><circle cx="265" cy="284" r="7"/><circle cx="279" cy="284" r="7" fill="#c9433a"/><circle cx="293" cy="284" r="7"/><circle cx="307" cy="284" r="7" fill="#c9433a"/><circle cx="321" cy="284" r="7"/><circle cx="335" cy="284" r="7" fill="#c9433a"/><circle cx="349" cy="284" r="7"/><circle cx="363" cy="284" r="7" fill="#c9433a"/><circle cx="377" cy="284" r="7"/><circle cx="391" cy="284" r="7" fill="#c9433a"/><circle cx="405" cy="284" r="7"/></g>
+            <rect x="272" y="296" width="62" height="40" rx="2" fill="url(#win)"/><rect x="272" y="296" width="62" height="40" rx="2" fill="none" stroke="#3b2618" stroke-width="3"/>
+            <g fill="#b9772f"><ellipse cx="290" cy="326" rx="12" ry="5"/><ellipse cx="314" cy="327" rx="13" ry="5"/></g>
+            <rect x="352" y="294" width="40" height="46" rx="2" fill="#5a3524"/><circle cx="384" cy="318" r="2.4" fill="#ffd27a"/>
+            <rect x="452" y="250" width="96" height="86" fill="#e8c79c"/><path d="M444 254L500 214 556 254Z" fill="#6e4636"/>
+            <rect x="468" y="272" width="22" height="24" fill="url(#win)"/><rect x="510" y="272" width="22" height="24" fill="#4c6a80"/><rect x="490" y="302" width="20" height="34" fill="#34445e"/>
+            <g><rect x="226" y="296" width="6" height="40" fill="#3b2618"/><circle cx="229" cy="286" r="22" fill="#34502f"/><circle cx="222" cy="280" r="10" fill="#47683d"/></g>
+            <g><rect x="566" y="300" width="6" height="40" fill="#3b2618"/><circle cx="569" cy="290" r="20" fill="#34502f"/></g>
+            <g><rect x="40" y="300" width="6" height="40" fill="#3b2618"/><circle cx="43" cy="288" r="24" fill="#34502f"/><circle cx="36" cy="282" r="11" fill="#47683d"/></g>
+            <path d="M0 336H600V400H0Z" fill="#b79b6e"/><path d="M0 336H600" stroke="#9c815a" stroke-width="3"/>
+            <g transform="translate(150 330)"><ellipse cx="0" cy="8" rx="20" ry="3" fill="#9c815a"/><rect x="-14" y="-12" width="26" height="14" rx="7" fill="#7a4e3a"/><circle cx="14" cy="-14" r="8" fill="#7a4e3a"/><path d="M12-20l-3-8 7 4Z" fill="#4e3125"/><circle cx="17" cy="-15" r="1.5" fill="#1a0f08"/><rect x="-12" y="0" width="4" height="8" fill="#7a4e3a"/><rect x="6" y="0" width="4" height="8" fill="#7a4e3a"/><path d="M-14-8q-8-6-6-12" stroke="#7a4e3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            <rect width="600" height="400" fill="url(#fade)" opacity="0"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Bientôt sur iPhone et Android</span>
+          <h3>Petite France</h3>
+          <p>Rallumez le four du village. Faites grandir le bourg. Tenez tête au promoteur.</p>
+          <div class="meta"><span>Jeu · Gratuit</span><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
+        </div>
+      </article>
+
+      <article class="card inc">
+        <div class="art">
+          <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-label="Illustration : une fiole en incubation">
+            <defs><radialGradient id="glow2" cx=".5" cy=".7" r=".5"><stop offset="0" stop-color="#b8f5d0" stop-opacity=".3"/><stop offset="1" stop-color="#b8f5d0" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="200" cy="150" r="130" fill="url(#glow2)"/>
+            <path d="M182 30h36v50l44 90a14 14 0 0 1-12 20H150a14 14 0 0 1-12-20l44-90Z" fill="none" stroke="#b8f5d0" stroke-width="2"/>
+            <path d="M160 140h80l18 32a9 9 0 0 1-8 13H150a9 9 0 0 1-8-13Z" fill="#b8f5d0" opacity=".9"/>
+            <path d="M174 30h52" stroke="#b8f5d0" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#b8f5d0"><circle class="bub" cx="188" cy="150" r="4"/><circle class="bub" cx="208" cy="154" r="3" style="animation-delay:-1s"/><circle class="bub" cx="222" cy="150" r="5" style="animation-delay:-2.1s"/><circle class="bub" cx="198" cy="158" r="2.5" style="animation-delay:-.5s"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">En incubation</span>
+          <h3>Prochaine app</h3>
+          <p>Elle prend forme dans le labo. Plus d'infos bientôt.</p>
+        </div>
+      </article>
+
+      <a class="card you" href="#idee">
+        <h3>Et la vôtre ?</h3>
+        <div class="row"><p>Une idée d'app ? Le labo est ouvert.</p><span class="plus"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="collab band" id="collab">
+  <div class="halo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="split">Collaborations</h2>
+      <p>Les grandes idées se construisent à plusieurs.</p>
+    </div>
+    <div class="grid4">
+      <div class="co">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M7 33l4-11 16-16 7 7-16 16Z"/><path d="M23 10l7 7"/></svg>
+        <h3>Créatifs</h3>
+        <p>Illustration, 3D, musique, sons. Votre univers mérite une app.</p>
+      </div>
+      <div class="co">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13L6 20l8 7M26 13l8 7-8 7M22 9l-4 22"/></svg>
+        <h3>Studios indés</h3>
+        <p>Co-développement et partage de savoir-faire.</p>
+      </div>
+      <div class="co">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><rect x="12" y="4" width="16" height="32" rx="4"/><path d="M17 30h6"/><path d="M16 17l3 3 6-7" stroke-linecap="round"/></svg>
+        <h3>Testeurs</h3>
+        <p>Jouez avant tout le monde. Premiers tests début 2027.</p>
+      </div>
+      <div class="co">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M5 35h30M8 35V19l12-9 12 9v16"/><path d="M17 35v-8h6v8"/></svg>
+        <h3>Lieux et associations</h3>
+        <p>Faire découvrir un territoire ou une cause, par le jeu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="idea band" id="idee">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="split">Votre idée. Notre labo.</h2>
+      <p>De la première phrase au premier téléchargement.</p>
+    </div>
+    <div class="route" id="route">
+      <div class="token"></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4Z"/></svg></div><h3>Racontez</h3><p>À qui elle sert. Ce qu'elle change.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/></svg></div><h3>Explorons</h3><p>On cherche ce qui la rend unique.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div><h3>Construisons</h3><p>Écrans, univers, code. Version après version.</p></div>
+      <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c2-6 6-11 14-14-1 8-6 12-12 14Z"/><path d="M9 15l-3 3"/></svg></div><h3>Lançons</h3><p>App Store et Google Play.</p></div>
+    </div>
+
+    <div class="form">
+      <div class="lead">
+        <h3>Parlez-nous de votre idée.</h3>
+        <p>Trois phrases suffisent.</p>
+        <p>Ou écrivez à <a href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a></p>
+      </div>
+      <form id="f" novalidate>
+        <div class="row2">
+          <label for="fn">Nom<input id="fn" name="nom" autocomplete="name" required></label>
+          <label for="fe">E-mail<input id="fe" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <fieldset class="chips">
+          <legend>C'est plutôt</legend>
+          <label><input type="radio" name="type" value="Un jeu" checked><span>Un jeu</span></label>
+          <label><input type="radio" name="type" value="Une application"><span>Une application</span></label>
+          <label><input type="radio" name="type" value="Une collaboration"><span>Une collaboration</span></label>
+          <label><input type="radio" name="type" value="Autre chose"><span>Autre chose</span></label>
+        </fieldset>
+        <label for="fm">Votre idée<textarea id="fm" name="idee" placeholder="Et si une app…" required></textarea></label>
+        <button class="send" type="submit">Envoyer</button>
+        <p class="ok" id="ok" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <p class="k">Contact</p>
+    <h2 class="split">Rêvons plus grand, ensemble.</h2>
+    <a class="mail" href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a>
+  </div>
+  <div class="wrap" style="width:100%">
+    <div class="cinfo">
+      <div><h4>Le studio</h4><p>Nobrayn Labs. Jeux et applications pour iPhone et Android. Auvergne, France.</p></div>
+      <div><h4>Petite France</h4><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
+      <div><h4>Le site</h4><a href="mentions-legales.html">Mentions légales</a><a href="#top">Retour en haut</a></div>
+    </div>
+    <div class="foot"><span>Nobrayn Labs © 2026</span><span>Penser. Imaginer. Rêver. Créer.</span></div>
+  </div>
+</section>
+</main>
+
+<script src="js/three.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FX=!RM&&!!window.gsap&&!!window.ScrollTrigger;
+const fine=matchMedia('(pointer: fine)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+if(FX){root.classList.add('fx');gsap.registerPlugin(ScrollTrigger);}
+
+$$('.split').forEach(el=>{const t=el.textContent.trim();el.setAttribute('aria-label',t);
+  el.innerHTML=t.split(/\s+/).map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<i>'+c+'</i>').join('')+'</span>').join(' ');});
+
+const star='<svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4Z" fill="#b8f5d0"/></svg>';
+const mrow=$('#mrow');
+mrow.innerHTML=Array(4).fill(['Penser','Imaginer','Rêver','Créer'].map(w=>'<span>'+w+star+'</span>').join('')).join('');
+
+/* ---------- particules : une seule matière pour tout le site ---------- */
+let gl=null;
+{
+let s=12345;const R=()=>(s=s*16807%2147483647)/2147483647;
+const small=innerWidth<=860,N=small?3800:7000;
+const sph=()=>{const u=R()*2-1,t=R()*6.2832,q=Math.sqrt(1-u*u);return[q*Math.cos(t),u,q*Math.sin(t)];};
+function brain(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const[x,y,z]=sph();let f=1+.09*Math.sin(9*x+3*y)*Math.sin(7*z-2*y)+.05*Math.sin(17*y+5*z);if(Math.abs(x)<.07)f*=.9;const r=(R()<.12?.6+.4*R():1)*1.45*f;a[i*3]=x*r*1.2+(x>0?.07:-.07);a[i*3+1]=y*r*.95;a[i*3+2]=z*r*1.05;}return a;}
+function knot(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const t=R()*6.2832,r=Math.cos(3*t)+2.2,[x,y,z]=sph(),tr=.2*Math.sqrt(R());a[i*3]=r*Math.cos(2*t)*.6+x*tr;a[i*3+1]=r*Math.sin(2*t)*.6+y*tr;a[i*3+2]=-Math.sin(3*t)*.9+z*tr;}return a;}
+function burst(){const a=new Float32Array(N*3),D=[];for(let k=0;k<34;k++)D.push([...sph(),.6+R()*.4]);for(let i=0;i<N;i++){let p;if(R()<.78){const d=D[i%D.length],l=Math.pow(R(),1.5)*2.8*d[3],j=.04+l*.03;p=[d[0]*l+(R()-.5)*j,d[1]*l+(R()-.5)*j,d[2]*l+(R()-.5)*j];}else{const q=sph(),r=.42*Math.cbrt(R());p=[q[0]*r,q[1]*r,q[2]*r];}a.set(p,i*3);}return a;}
+function galaxy(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const arm=i%3,r=Math.pow(R(),.75)*3.1,an=arm*2.094+r*1.5+(R()-.5)*.5/(r+.3),h=(R()-.5)*.25*(1-r/3.4);const x=Math.cos(an)*r,z=Math.sin(an)*r;a[i*3]=x;a[i*3+1]=h+z*.35;a[i*3+2]=z*.9-h*.3;}return a;}
+function cubes(){const a=new Float32Array(N*3),C=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){if((x===1&&y===1&&z!==-1)||(x===-1&&y===1&&z===1))continue;C.push([x*.88,y*.88,z*.88]);}const h=.35;for(let i=0;i<N;i++){const c=C[i%C.length],f=Math.floor(R()*6),ax=f>>1,p=[0,0,0];p[ax]=f&1?h:-h;p[(ax+1)%3]=(R()*2-1)*h;p[(ax+2)%3]=(R()*2-1)*h;if(R()<.35)p[(ax+1+Math.floor(R()*2))%3]=R()<.5?-h:h;a[i*3]=c[0]+p[0];a[i*3+1]=c[1]+p[1];a[i*3+2]=c[2]+p[2];}return a;}
+function dust(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){a[i*3]=(R()-.5)*13;a[i*3+1]=(R()-.5)*8;a[i*3+2]=-4+R()*6;}return a;}
+
+function initGL(){
+  if(!window.THREE)return null;let rd;
+  try{rd=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:false,powerPreference:'high-performance'});}catch(e){return null;}
+  const dpr=Math.min(devicePixelRatio||1,1.5);rd.setPixelRatio(dpr);rd.setClearColor(0,0);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.z=8.4;
+  const B=brain(),S=[B,knot(),burst(),galaxy(),cubes(),dust(),B];
+  const pA=new Float32Array(B),pB=new Float32Array(S[1]),rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pA,3));geo.setAttribute('aB',new THREE.BufferAttribute(pB,3));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
+  geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{uT:{value:0},uS:{value:small?32:30},uP:{value:dpr},uA:{value:1},uF:{value:0}},
+    vertexShader:'attribute float aR;attribute vec3 aB;uniform float uT,uS,uP,uF;varying float vR;void main(){float k=smoothstep(0.,1.,clamp(uF*1.5-aR*.5,0.,1.));vec3 p=mix(position,aB,k)*(1.+sin(k*3.1416)*.5*aR);p+=.03*vec3(sin(uT*1.3+aR*40.),cos(uT*1.1+aR*30.),sin(uT*.9+aR*20.));vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uS*uP*(.3+aR*.7)/-mv.z;vR=aR;}',
+    fragmentShader:'uniform float uA;varying float vR;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,.05,d)*.85*uA;vec3 c=vR>.78?vec3(.72,.96,.82):vec3(1.);gl_FragColor=vec4(c*a,a);}'});
+  const g=new THREE.Group();g.add(new THREE.Points(geo,mat));scene.add(g);
+  const size=()=>{rd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};
+  size();addEventListener('resize',size);
+  const st={m:0,mt:0,mx:0,my:0,tx:0,ty:0,op:1};
+  addEventListener('pointermove',e=>{st.tx=e.clientX/innerWidth-.5;st.ty=e.clientY/innerHeight-.5;},{passive:true});
+  const ss=x=>x<0?0:x>1?1:x*x*(3-2*x),L=S.length-2;let seg=0;
+  function frame(t){
+    t*=.001;st.m+=(st.mt-st.m)*.07;st.mx+=(st.tx-st.mx)*.05;st.my+=(st.ty-st.my)*.05;const m=st.m;
+    const mi=Math.max(0,Math.min(L,Math.floor(m)));
+    if(mi!==seg){seg=mi;pA.set(S[mi]);pB.set(S[mi+1]);geo.attributes.position.needsUpdate=true;geo.attributes.aB.needsUpdate=true;}
+    mat.uniforms.uF.value=Math.min(1,Math.max(0,m-mi));
+    const wide=innerWidth>860,inDims=ss(m*1.2-.1)*(1-ss(m-4.2)),inEnd=ss((m-5.2)/.8);
+    const spin=1-ss(m-4.3)*(1-inEnd);
+    g.rotation.y=Math.sin(t*.3)*.9*spin+t*.04*(1-spin)+st.mx*.45;
+    g.rotation.x=Math.sin(t*.2)*.22*spin+st.my*.25;
+    g.position.x=wide?1.9*inDims+2.2*inEnd:0;
+    g.position.y=wide?.05:(.9*inDims+(1-inDims)*(m<1?-.1:0)+1.6*inEnd);
+    g.scale.setScalar((wide?1:.72)*(1-.25*inEnd*(wide?0:1)));
+    mat.uniforms.uT.value=t;mat.uniforms.uA.value=st.op*(1-.45*ss(m-4.4)+.3*inEnd);
+    rd.render(scene,cam);
+  }
+  return{st,frame};
+}
+gl=initGL();
+}
+
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('#ok');
+  const n=f.nom.value.trim(),m=f.email.value.trim(),i=f.idee.value.trim(),ty=f.querySelector('input[name=type]:checked').value;
+  ok.hidden=false;
+  if(!n||!i||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Il manque votre nom, un e-mail valide ou votre idée.';return;}
+  location.href='mailto:contact@nobraynlabs.fr?subject='+encodeURIComponent('Idée pour le labo : '+ty)+'&body='+encodeURIComponent('Nom : '+n+'\nE-mail : '+m+'\nType : '+ty+'\n\n'+i);
+  ok.textContent='Votre messagerie s\'ouvre avec le message prêt. Sinon, écrivez à contact@nobraynlabs.fr.';});
+
+const menu=$('#menu'),burger=$('#burger');
+const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);};
+burger.addEventListener('click',()=>setMenu(true));$('#close').addEventListener('click',()=>setMenu(false));
+
+if(!FX){
+  if(gl){const go=t=>{gl.frame(t);if(!RM)requestAnimationFrame(go);};requestAnimationFrame(go);}
+  $$('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+}else{
+const lenis=new Lenis({lerp:.11,wheelMultiplier:1,smoothWheel:true});
+let vel=0;lenis.on('scroll',e=>{vel=e.velocity||0;ScrollTrigger.update();});
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+if(gl)gsap.ticker.add(()=>gl.frame(performance.now()));
+lenis.stop();
+
+let mx=0,dir=1;
+gsap.ticker.add(()=>{if(vel)dir=vel>0?1:-1;mx-=(.8+Math.min(Math.abs(vel),40)*.3)*dir;const w=mrow.scrollWidth/4;if(mx<-w)mx+=w;if(mx>0)mx-=w;mrow.style.transform='translate3d('+mx+'px,0,0)';});
+
+/* entrée */
+const pc=$('.pre .pc'),pb=$('.pre .pb i'),cnt={v:0};
+if(gl)gl.st.op=0;
+const heroIn=()=>{
+  gsap.from('.hero h1 i',{yPercent:110,opacity:0,duration:1.3,ease:'expo.out',stagger:.018});
+  gsap.from('.hero .sub,.hero .bot',{y:24,opacity:0,duration:1.2,ease:'expo.out',stagger:.15,delay:.5});
+  gsap.from('.nav',{opacity:0,duration:1.2,delay:.3});
+  if(gl)gsap.to(gl.st,{op:1,duration:2.4,ease:'power2.out'});};
+gsap.timeline()
+ .to(cnt,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>{pc.textContent=Math.round(cnt.v);pb.style.width=cnt.v+'%';}})
+ .to('.pre',{opacity:0,duration:.9,ease:'power2.inOut'},'+=.1')
+ .add(()=>{heroIn();lenis.start();},'-=.6')
+ .set('.pre',{display:'none'});
+
+gsap.to('.hero .wrap,.hero .bot',{y:-60,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'60% top',scrub:true}});
+
+/* le défilement pilote la forme */
+let ph=0,pd=0,pa=0,pe=0;
+const setM=()=>{if(!gl)return;let m;
+  if(pe>0)m=5+pe;else if(pa>0)m=4+pa;else if(pd>0){const x=Math.min(pd*4,3.999),i=Math.floor(x),l=x-i;m=1+i+(i<3?Math.max(0,(l-.72)/.28):0);}else m=ph;
+  gl.st.mt=m;};
+ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',onUpdate:s=>{ph=s.progress;setM();}});
+const dims=$$('.dim'),rail=$$('.rail span');let curD=-1;
+function showDim(i){if(i===curD)return;const prev=dims[curD];curD=i;rail.forEach((r,k)=>r.classList.toggle('on',k===i));
+  if(prev){gsap.to(prev.querySelectorAll('h2 i'),{yPercent:-110,opacity:0,duration:.5,ease:'power3.in',stagger:.012,overwrite:true});gsap.to(prev.querySelectorAll('h3,p'),{opacity:0,y:-14,duration:.35,overwrite:true,onComplete:()=>prev.classList.remove('on')});}
+  const d=dims[i];d.classList.add('on');
+  gsap.fromTo(d.querySelectorAll('h2 i'),{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:1,ease:'expo.out',stagger:.025,delay:prev?.25:0,overwrite:true});
+  gsap.fromTo(d.querySelectorAll('h3,p'),{opacity:0,y:20},{opacity:1,y:0,duration:.9,ease:'expo.out',stagger:.08,delay:prev?.4:.1,overwrite:true});}
+showDim(0);
+ScrollTrigger.create({trigger:'#labo',start:'top top',end:()=>'+='+innerHeight*2.8,pin:true,scrub:true,anticipatePin:1,onUpdate:s=>{pd=s.progress;setM();showDim(Math.min(3,Math.floor(pd*4)));}});
+gsap.from('#labo .dlist',{opacity:0,scrollTrigger:{trigger:'#labo',start:'top 80%',end:'top top',scrub:true}});
+ScrollTrigger.create({trigger:'#apps',start:'top bottom',end:'top 30%',onUpdate:s=>{pa=s.progress;setM();}});
+ScrollTrigger.create({trigger:'#contact',start:'top bottom',end:'top 15%',onUpdate:s=>{pe=s.progress;setM();}});
+
+/* apparitions douces, tout dans le même ciel */
+const rise=(sel,trig,o={})=>gsap.from(sel,Object.assign({y:60,opacity:0,duration:1.3,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:trig||sel,start:'top 85%'}},o));
+$$('.head h2, .contact h2').forEach(h=>gsap.from(h.querySelectorAll('i'),{yPercent:110,opacity:0,duration:1.2,ease:'expo.out',stagger:.02,scrollTrigger:{trigger:h,start:'top 85%'}}));
+$$('.head p').forEach(p=>rise(p,p,{delay:.2}));
+rise('.card','.cards',{y:90,scale:.97,stagger:.15});
+gsap.utils.toArray('.card .art svg').forEach(s=>gsap.fromTo(s,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:s.closest('.card'),start:'top bottom',end:'bottom top',scrub:true}}));
+gsap.fromTo('.collab .halo',{scale:.2,opacity:0},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:'#collab',start:'top bottom',end:'center center',scrub:true}});
+rise('.co','.grid4');
+rise('.st','#route',{y:40});
+rise('.form','.form',{y:80,scale:.97});
+rise('.mail,.cinfo','#contact',{y:40,delay:.3});
+
+const route=$('#route'),sts=$$('.st');
+ScrollTrigger.create({trigger:route,start:'top 75%',end:'bottom 45%',scrub:true,onUpdate:s=>{const p=s.progress;route.style.setProperty('--p',p.toFixed(4));sts.forEach((e,k)=>e.classList.toggle('on',p>=k/3-.001));}});
+sts[0].classList.add('on');
+
+const nav=$('#nav');let lastY=0;
+lenis.on('scroll',e=>{const y=e.scroll;if(y>lastY+2&&y>300)nav.classList.add('hide');if(y<lastY-2)nav.classList.remove('hide');lastY=y;});
+
+/* fondu au noir sur les liens internes */
+const cur=$('.curtain');
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),tg=id==='#top'?0:$(id);if(id!=='#top'&&!tg)return;e.preventDefault();setMenu(false);
+  gsap.timeline().to(cur,{opacity:1,duration:.45,ease:'power2.in'}).add(()=>{lenis.scrollTo(tg,{immediate:true,force:true});ScrollTrigger.update();}).to(cur,{opacity:0,duration:.8,ease:'power2.out'},'+=.05');}));
+
+if(fine){
+  const c1=$('.cur'),c2=$('.cur2');const x1=gsap.quickTo(c1,'x',{duration:.1}),y1=gsap.quickTo(c1,'y',{duration:.1}),x2=gsap.quickTo(c2,'x',{duration:.5,ease:'power3'}),y2=gsap.quickTo(c2,'y',{duration:.5,ease:'power3'});
+  addEventListener('pointermove',e=>{x1(e.clientX);y1(e.clientY);x2(e.clientX);y2(e.clientY);},{passive:true});
+  $$('a,button,label').forEach(a=>{a.addEventListener('pointerenter',()=>c2.classList.add('big'));a.addEventListener('pointerleave',()=>c2.classList.remove('big'));});
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>

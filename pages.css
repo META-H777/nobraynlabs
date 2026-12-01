@@ -1,0 +1,25 @@
+:root{color-scheme:dark;--ink:#0a0a0b;--mint:#b8f5d0;--grey:#a6a6ad}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0a0a0b;color:#e6e6ea;font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{background:radial-gradient(80% 120% at 50% 0%,rgba(184,245,208,.08),transparent);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 20px) max(5vw,16px,env(safe-area-inset-right,0px)) 56px max(5vw,16px,env(safe-area-inset-left,0px))}
+.top a.back{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:.02em}
+.top a.back svg{width:28px;height:28px}
+.top .in,.doc{max-width:760px;margin-inline:auto}
+.top h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1;font-size:clamp(40px,7vw,72px);margin:64px 0 14px}
+.top p{color:#c7c7cc;margin:0}
+.top .pill{display:inline-block;background:var(--mint);color:var(--ink);font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;margin-top:18px}
+.doc{padding:48px max(5vw,16px,env(safe-area-inset-right,0px)) 80px max(5vw,16px,env(safe-area-inset-left,0px))}
+.doc h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;font-size:28px;line-height:1.15;margin:44px 0 10px}
+.doc h2:first-child{margin-top:0}
+.doc a{color:#fff;text-decoration-color:var(--mint);text-decoration-thickness:3px;text-underline-offset:3px}
+.doc ul{padding-left:22px}
+.doc li{margin-bottom:6px}
+.box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 22px;margin:20px 0}
+.box strong{display:block;font-size:20px;margin-bottom:2px}
+details{border-top:1px solid rgba(255,255,255,.12);padding:16px 0}
+details:last-of-type{border-bottom:1px solid rgba(255,255,255,.12)}
+summary{font-weight:600;cursor:pointer;font-size:18px}
+details p{margin:10px 0 0;color:#c7c7cc}
+footer{border-top:1px solid rgba(255,255,255,.12);padding:24px max(5vw,16px);font-size:14px;color:var(--grey);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+footer a{color:var(--grey)}
+mark{background:rgba(184,245,208,.2);color:#fff;padding:0 4px;border-radius:4px}
