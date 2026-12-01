@@ -6,17 +6,15 @@
 <title>Petite France</title>
 <meta name="description" content="Petite France, le jeu de village à la française de Nobrayn Labs. Rallumez le four, réveillez le village, tenez tête au promoteur.">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE occasion : la nuit Nobrayn Labs éclairée par la lumière dorée du jeu
    IDEA le village sort de la nuit : chaque image du jeu est une fenêtre allumée dans l'univers du labo
    PICTURE les vraies captures du jeu ; au centre, le village qui grandit de 10 à 3 000 habitants au défilement
    COLOUR nuit #0a0a0b, crème #fbf3e1, doré baguette #f2b441, rouge tuile #d8492f ; menthe réservée à Nobrayn
-   TYPE DM Serif Display (le jeu) + Inter Tight / Inter (le labo)
+   TYPE DM Serif Display (le jeu) + Barlow en capitales espacées pour les étiquettes et Inter pour le texte (le labo)
    LAYOUT image plein écran et titre en bas à gauche ; ensuite deux colonnes texte + écran du jeu, empilées au téléphone */
-:root{color-scheme:dark;--night:#0a0a0b;--card:rgba(20,19,17,.86);--mint:#b8f5d0;--gold:#f2b441;--tile:#d8492f;--cream:#fbf3e1;--brown:#2b1a10;--soft:#a9a59c;--text:#ddd8cd;--line:rgba(251,243,225,.14);--pad:max(5vw,16px,env(safe-area-inset-left,0px));--padR:max(5vw,16px,env(safe-area-inset-right,0px));--serif:"DM Serif Display",Georgia,serif;--disp:"Inter Tight",Inter,system-ui,sans-serif}
+:root{color-scheme:dark;--night:#0a0a0b;--card:rgba(20,19,17,.86);--mint:#b8f5d0;--gold:#f2b441;--tile:#d8492f;--cream:#fbf3e1;--brown:#2b1a10;--soft:#a9a59c;--text:#ddd8cd;--line:rgba(251,243,225,.14);--pad:max(5vw,16px,env(safe-area-inset-left,0px));--padR:max(5vw,16px,env(safe-area-inset-right,0px));--serif:"DM Serif Display",Georgia,serif;--disp:Barlow,"Inter Tight",Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -199,6 +197,15 @@ input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:4px
 footer{border-top:1px solid var(--line);padding:24px var(--padR) calc(env(safe-area-inset-bottom,0px) + 24px) var(--pad);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:13px;color:var(--soft);position:relative;z-index:1}
 footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+/* étiquettes Nobrayn : capitales espacées, comme sur l'accueil */
+.logo{font-size:16px;letter-spacing:.14em}
+.links a,.btn,.k,.tag,.chap .n,.evo .top,footer{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em}
+.links a,.btn{font-size:12.5px}
+.btn{font-weight:600;border-radius:4px}
+.k,.tag,.chap .n,.evo .top{font-size:12px}
+.tag{font-weight:600;letter-spacing:.1em}
+footer{font-size:11.5px}
+@media(max-width:520px){.btn{font-size:11.5px;padding:11px 14px;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
