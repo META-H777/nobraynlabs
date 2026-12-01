@@ -108,7 +108,13 @@ section{position:relative;z-index:1}
 .rail span.on{color:#fff}.rail span.on::after{width:52px;background:var(--mint)}
 .dkick{position:absolute;left:var(--pad);top:calc(env(safe-area-inset-top,0px) + 86px);font-size:14px;color:var(--soft)}
 html:not(.fx) .dims{height:auto}
-@media(max-width:860px){.dims .wrap{grid-template-columns:1fr;align-items:end;padding-bottom:44px}.fx .dlist{height:280px}.fx .rail{position:absolute;right:var(--padR);top:calc(env(safe-area-inset-top,0px) + 84px);gap:10px}.rail span{font-size:13px}.rail span.on::after{width:30px}.dkick{display:none}.dim h3{margin:12px 0 8px}}
+.mob .gl{bottom:auto;height:100lvh}
+.mob .dims{height:340svh;overflow:visible}
+.mob .dims .wrap{position:sticky;top:0;height:100svh}
+.mob .dim{visibility:visible;opacity:0;will-change:opacity,transform}
+.mob .dim:first-child{opacity:1}
+.fx.mob .rail{right:0}
+@media(max-width:860px){.dims .wrap{grid-template-columns:1fr;align-items:end;align-content:end;padding-bottom:44px}.fx .dlist{height:280px}.fx .rail{position:absolute;right:var(--padR);top:calc(env(safe-area-inset-top,0px) + 84px);gap:10px}.rail span{font-size:13px}.rail span.on::after{width:30px}.dkick{display:none}.dim h3{margin:12px 0 8px}}
 
 /* bandeau */
 .marq{overflow:hidden;padding-block:clamp(30px,5vw,60px);position:relative;z-index:1;}
@@ -156,6 +162,7 @@ html:not(.fx) .dims{height:auto}
 @media(max-width:860px){.cards{grid-template-columns:1fr}.pf{grid-row:auto}.pf .art{aspect-ratio:3/2;flex:none;min-height:0}}
 
 /* collaborations */
+.collab{overflow:clip}
 .collab .wrap{padding-block:clamp(90px,14vh,150px)}
 .collab .halo{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(184,245,208,.10),transparent);pointer-events:none}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -504,7 +511,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FX=!RM&&!!window.gsap&&!!window.ScrollTrigger;
 const fine=matchMedia('(pointer: fine)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-if(FX){root.classList.add('fx');gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});}
+const MOB=matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+if(FX){root.classList.add('fx');if(MOB)root.classList.add('mob');gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});}
 
 $$('.split').forEach(el=>{const t=el.textContent.trim();el.setAttribute('aria-label',t);
   el.innerHTML=t.split(/\s+/).map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<i>'+c+'</i>').join('')+'</span>').join(' ');});
@@ -540,13 +548,14 @@ function initGL(){
     vertexShader:'attribute float aR;attribute vec3 aB;uniform float uT,uS,uP,uF;varying float vR;void main(){float k=smoothstep(0.,1.,clamp(uF*1.5-aR*.5,0.,1.));vec3 p=mix(position,aB,k)*(1.+sin(k*3.1416)*.5*aR);p+=.03*vec3(sin(uT*1.3+aR*40.),cos(uT*1.1+aR*30.),sin(uT*.9+aR*20.));vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uS*uP*(.3+aR*.7)/-mv.z;vR=aR;}',
     fragmentShader:'uniform float uA;varying float vR;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,.05,d)*.85*uA;vec3 c=vR>.78?vec3(.72,.96,.82):vec3(1.);gl_FragColor=vec4(c*a,a);}'});
   const g=new THREE.Group();g.add(new THREE.Points(geo,mat));scene.add(g);
-  const size=()=>{rd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};
+  const box=$('.gl');let lw=0;
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(MOB&&w===lw)return;lw=w;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
   size();addEventListener('resize',size);
   const st={m:0,mt:0,mx:0,my:0,tx:0,ty:0,op:1};
-  addEventListener('pointermove',e=>{st.tx=e.clientX/innerWidth-.5;st.ty=e.clientY/innerHeight-.5;},{passive:true});
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;st.tx=e.clientX/innerWidth-.5;st.ty=e.clientY/innerHeight-.5;},{passive:true});
   const ss=x=>x<0?0:x>1?1:x*x*(3-2*x),L=S.length-2;let seg=0;
   function frame(t){
-    t*=.001;st.m+=(st.mt-st.m)*.07;st.mx+=(st.tx-st.mx)*.05;st.my+=(st.ty-st.my)*.05;const m=st.m;
+    t*=.001;st.m+=(st.mt-st.m)*(MOB?.14:.07);st.mx+=(st.tx-st.mx)*.05;st.my+=(st.ty-st.my)*.05;const m=st.m;
     const mi=Math.max(0,Math.min(L,Math.floor(m)));
     if(mi!==seg){seg=mi;pA.set(S[mi]);pB.set(S[mi+1]);geo.attributes.position.needsUpdate=true;geo.attributes.aB.needsUpdate=true;}
     mat.uniforms.uF.value=Math.min(1,Math.max(0,m-mi));
@@ -619,19 +628,33 @@ function showDim(i){if(i===curD)return;const prev=dims[curD];curD=i;rail.forEach
   const d=dims[i];d.classList.add('on');
   gsap.fromTo(d.querySelectorAll('h2 i'),{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:1,ease:'expo.out',stagger:.025,delay:prev?.25:0,overwrite:true});
   gsap.fromTo(d.querySelectorAll('h3,p'),{opacity:0,y:20},{opacity:1,y:0,duration:.9,ease:'expo.out',stagger:.08,delay:prev?.4:.1,overwrite:true});}
-showDim(0);
-ScrollTrigger.create({trigger:'#labo',start:'top top',end:()=>'+='+innerHeight*2.8,pin:true,scrub:true,anticipatePin:1,onUpdate:s=>{pd=s.progress;setM();showDim(Math.min(3,Math.floor(pd*4)));}});
+const cl=x=>x<0?0:x>1?1:x;
+/* téléphone : pas d'épinglage JS (saccades), section collante en CSS et textes pilotés directement par la position du doigt */
+function flowDims(){const x=pd*4;rail.forEach((r,k)=>r.classList.toggle('on',k===Math.min(3,Math.floor(x))));
+  dims.forEach((d,i)=>{const l=x-i,a=(i===0?1:cl(l/.22))*(i===3?1:cl((1-l)/.22)),y=(i===0?0:(1-cl(l/.22))*26)-(i===3?0:(1-cl((1-l)/.22))*26);
+    d.style.opacity=a.toFixed(3);d.style.transform='translate3d(0,calc(-50% + '+y.toFixed(1)+'px),0)';});}
+if(MOB){flowDims();ScrollTrigger.create({trigger:'#labo',start:'top top',end:'bottom bottom',onUpdate:s=>{pd=s.progress;setM();flowDims();}});}
+else{showDim(0);
+ScrollTrigger.create({trigger:'#labo',start:'top top',end:()=>'+='+innerHeight*2.8,pin:true,scrub:true,anticipatePin:1,onUpdate:s=>{pd=s.progress;setM();showDim(Math.min(3,Math.floor(pd*4)));}});}
 gsap.from('#labo .dlist',{opacity:0,scrollTrigger:{trigger:'#labo',start:'top 80%',end:'top top',scrub:true}});
 ScrollTrigger.create({trigger:'#apps',start:'top bottom',end:'top 30%',onUpdate:s=>{pa=s.progress;setM();}});
 ScrollTrigger.create({trigger:'#contact',start:'top bottom',end:'top 15%',onUpdate:s=>{pe=s.progress;setM();}});
 
 /* apparitions douces, tout dans le même ciel */
-const rise=(sel,trig,o={})=>gsap.from(sel,Object.assign({y:60,opacity:0,duration:1.3,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:trig||sel,start:'top 85%'}},o));
-$$('.head h2, .contact h2').forEach(h=>gsap.from(h.querySelectorAll('i'),{yPercent:110,opacity:0,duration:1.2,ease:'expo.out',stagger:.02,scrollTrigger:{trigger:h,start:'top 85%'}}));
+/* téléphone : la durée de chaque apparition suit la vitesse du défilement (rapide = bref, lent = ample) */
+const vd=(s,base)=>gsap.utils.clamp(.2,base,base*1300/(Math.abs(s.getVelocity())+1300));
+const rise=(sel,trig,o={})=>{
+  if(!MOB)return gsap.from(sel,Object.assign({y:60,opacity:0,duration:1.3,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:trig||sel,start:'top 85%'}},o));
+  gsap.utils.toArray(sel).forEach(el=>{gsap.set(el,{opacity:0,y:26});
+    ScrollTrigger.create({trigger:el,start:'top 94%',once:true,onEnter:s=>gsap.to(el,{opacity:1,y:0,duration:vd(s,.75),ease:'power3.out',overwrite:true})});});};
+$$('.head h2, .contact h2').forEach(h=>{const ch=h.querySelectorAll('i');
+  if(!MOB)return gsap.from(ch,{yPercent:110,opacity:0,duration:1.2,ease:'expo.out',stagger:.02,scrollTrigger:{trigger:h,start:'top 85%'}});
+  gsap.set(ch,{yPercent:110,opacity:0});
+  ScrollTrigger.create({trigger:h,start:'top 94%',once:true,onEnter:s=>{const d=vd(s,.8);gsap.to(ch,{yPercent:0,opacity:1,duration:d,ease:'power3.out',stagger:d*.02,overwrite:true});}});});
 $$('.head p').forEach(p=>rise(p,p,{delay:.2}));
 rise('.card','.cards',{y:90,scale:.97,stagger:.15});
-gsap.utils.toArray('.card .art svg').forEach(s=>gsap.fromTo(s,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:s.closest('.card'),start:'top bottom',end:'bottom top',scrub:true}}));
-gsap.fromTo('.collab .halo',{scale:.2,opacity:0},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:'#collab',start:'top bottom',end:'center center',scrub:true}});
+if(!MOB)gsap.utils.toArray('.card .art svg').forEach(s=>gsap.fromTo(s,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:s.closest('.card'),start:'top bottom',end:'bottom top',scrub:true}}));
+if(!MOB)gsap.fromTo('.collab .halo',{scale:.2,opacity:0},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:'#collab',start:'top bottom',end:'center center',scrub:true}});
 rise('.co','.grid4');
 rise('.st','#route',{y:40});
 rise('.form','.form',{y:80,scale:.97});
