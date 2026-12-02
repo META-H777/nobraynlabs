@@ -339,6 +339,12 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
 .chips label{border-radius:999px;font:500 11.5px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:11px 16px}
 .send{border-radius:999px;font:600 12px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;padding:16px 30px}
 .st .dot{background:#0a0a0b}
+/* contact centré : titre, adresse, puis la poignée de main */
+.contact .wrap:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
+.contact .wrap:first-child h2{margin-inline:auto}
+.contact .k.skick{justify-content:center}
+.hs-zone{width:100%;height:clamp(220px,38vh,400px);margin-top:clamp(8px,2vh,24px)}
+@media(max-width:860px){.hs-zone{height:clamp(170px,27vh,260px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -442,7 +448,7 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
           <img class="ico" src="petite-france/img/icone.jpg" alt="Icône de Petite France" width="256" height="256" loading="lazy">
           <div class="app-id">
             <h3>Petite France</h3>
-            <p class="app-sub">Faites revivre un village français</p>
+            <p class="app-sub">Jouez, et aidez à restaurer le patrimoine</p>
             <p class="app-cat">Jeu · Simulation</p>
           </div>
           <div class="app-get"><a class="pill" href="petite-france/index.html">Découvrir</a><span class="pill-note">Bientôt sur iPhone et Android</span></div>
@@ -467,7 +473,7 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
         </div>
         <!-- avis : à remplir uniquement avec de vraies citations, sourcées et autorisées -->
         <div class="app-foot">
-          <p>Rallumez le four, faites grandir le village, et chaque partie aide le vrai patrimoine.</p>
+          <p>Construisez votre village et faites grandir, partie après partie, une cagnotte pour restaurer le vrai patrimoine français : églises, lavoirs, châteaux.</p>
           <div class="app-links"><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
         </div>
       </article>
@@ -577,6 +583,7 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
     <p class="k skick"><i></i>Contact</p>
     <h2 class="split">Rêvons plus grand, ensemble.</h2>
     <a class="mail" href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a>
+    <div class="hs-zone" aria-hidden="true"></div>
   </div>
   <div class="wrap" style="width:100%">
     <div class="cinfo">
@@ -646,7 +653,7 @@ mrow.innerHTML=Array(4).fill(['Apps iPhone','Apps Android','Jeux mobiles','Sur m
 let gl=null;
 {
 let s=12345;const R=()=>(s=s*16807%2147483647)/2147483647;
-const small=innerWidth<=860,N=small?4200:8000;
+const small=innerWidth<=860,N=small?5200:9000;
 const sph=()=>{const u=R()*2-1,t=R()*6.2832,q=Math.sqrt(1-u*u);return[q*Math.cos(t),u,q*Math.sin(t)];};
 const TAU=6.2832,J=(a)=>(R()-.5)*a;
 /* surface de révolution : profil r(y) échantillonné à surface égale */
@@ -712,12 +719,66 @@ function phone(){
     return rot(ix+x,iy+y,.08,(i*7)%5===0?1:i%3===0?2:0);}
   const i=[1,6,10,13][Math.floor(R()*4)],[ix,iy]=icons[i],h=.11;return rot(ix+J(2*h),iy+J(2*h),.09,5+(i%4)*.24);});}
 
-function handshake(){/* poignée de main dessinée en traits, puis transformée en points avec un peu de relief */
-  const c=document.createElement('canvas'),S2=480;c.width=c.height=S2;const x=c.getContext('2d');x.scale(S2/24,S2/24);x.strokeStyle='#fff';x.lineWidth=1.25;x.lineCap=x.lineJoin='round';
-  ['m11 17 2 2a1 1 0 1 0 3-3','m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4','m21 3 1 11h-2','M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3','M3 4h8'].forEach(d=>x.stroke(new Path2D(d)));
-  const d=x.getImageData(0,0,S2,S2).data,px=[];for(let y=0;y<S2;y+=2)for(let i=0;i<S2;i+=2)if(d[(y*S2+i)*4+3]>120)px.push(i,y);
-  const n=px.length/2;return mk(()=>{if(!n)return[0,0,0,0];const k=Math.floor(R()*n),u=px[k*2]+R()*2,v=px[k*2+1]+R()*2;
-    return[(u/S2-.5)*4.4,(.5-v/S2)*4.4+.1,J(.28),R()<.12?2:R()<.06?1:0];});}
+function handshake(){/* deux vraies mains en 3D : chaque partie est un segment arrondi à section ovale ; seules les surfaces vues par la caméra sont gardées, ombrées par la densité de points. Deux poses partagent les mêmes points : main ouverte, puis main refermée */
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+    cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];};
+  const rad=x=>x*Math.PI/180,Z=[0,0,1];
+  /* un segment : a vers b, rayons (ru,rv) au départ et à l'arrivée, hu oriente l'axe ru ; cap = bouts arrondis */
+  const seg=(a,b,ru0,rv0,ru1,rv1,hu,o)=>{const ax=sub(b,a),l=Math.hypot(...ax),d=mul(ax,1/l),u=nz(sub(hu,mul(d,dot(hu,d))));return Object.assign({a,b,l,d,u,v:cr(d,u),ru0,rv0,ru1,rv1,c0:0,c1:0,k:1,sh:1},o||{});};
+  /* doigt : articulations successives, la flexion tourne la direction vers la paume */
+  const finger=(K,phi,len,ang,r,out)=>{const d0=[Math.cos(rad(phi)),Math.sin(rad(phi)),0];let p=K,T=0;
+    len.forEach((L,j)=>{T+=ang[j];const dir=add(mul(d0,Math.cos(rad(T))),mul(Z,Math.sin(rad(T)))),q=add(p,mul(dir,L)),r0=r*(1-.08*j),r1=r*(1-.08*(j+1));
+      out.push(seg(p,q,r0,r0*.9,r1,r1*.9,Z,{c1:j===len.length-1?1:0,c0:j?0:1}));p=q;});};
+  const hand=(open)=>{const P=[],al=rad(open?-8:-24),ca=Math.cos(al),sa=Math.sin(al),Wr=open?[-.95,.12,-.02]:[-.8,.2,0];
+    const T=p=>[p[0]*ca-p[1]*sa+Wr[0],p[0]*sa+p[1]*ca+Wr[1],p[2]+Wr[2]],TV=p=>[p[0]*ca-p[1]*sa,p[0]*sa+p[1]*ca,p[2]];
+    const S=(a,b,ru0,rv0,ru1,rv1,hu,o)=>P.push(seg(T(a),T(b),ru0,rv0,ru1,rv1,TV(hu),o));
+    /* manche de veste, poignet de chemise, avant-bras (dans le repère du monde) */
+    const E=[-3.2,-.32,-.12],Wq=Wr;
+    P.push(seg(E,[-1.75,-.06,-.1],.42,.4,.4,.38,[0,1,0],{k:.1,sh:.5}));
+    P.push(seg([-1.82,-.07,-.1],[-1.62,-.04,-.1],.33,.31,.33,.31,[0,1,0],{k:.6,sh:1.3}));
+    P.push(seg([-1.7,-.05,-.09],[Wq[0]-.05,Wq[1]-.01,Wq[2]-.11],.24,.19,.26,.16,[0,1,0],{c1:1}));
+    /* paume (repère de la main : axe +x, paume vers +z) ; éminences du pouce et de l'auriculaire */
+    S([-.02,0,-.12],[.86,-.01,-.13],.3,.12,.39,.115,[0,1,0],{c0:1,c1:1});
+    S([.08,.2,-.06],[.5,.3,-.05],.15,.1,.12,.08,[0,1,0],{c0:1,c1:1});
+    S([.1,-.22,-.07],[.62,-.27,-.07],.11,.08,.1,.07,[0,1,0],{c0:1,c1:1});
+    /* quatre doigts, de l'index (côté pouce) à l'auriculaire ; la flexion les referme autour de la main de l'autre */
+    const cl=open?[[6,8,6],[5,8,6],[4,8,6],[3,8,6]]:[[22,80,55],[24,82,55],[26,84,55],[28,86,55]],fan=open?[3,1,-2,-5]:[0,-2,-4,-7];
+    [[.9,.27,[.43,.27,.2],.087],[.95,.09,[.47,.3,.21],.09],[.92,-.09,[.44,.28,.2],.085],[.84,-.26,[.34,.21,.17],.074]].forEach(([x,y,len,r],i)=>{
+      const d0=[Math.cos(rad(fan[i])),Math.sin(rad(fan[i])),0];let p=[x,y,-.13],Tt=0;
+      len.forEach((L,j)=>{Tt+=cl[i][j];const dir=add(mul(d0,Math.cos(rad(Tt))),mul(Z,Math.sin(rad(Tt)))),q=add(p,mul(dir,L)),r0=r*(1-.07*j),r1=r*(1-.07*(j+1));
+        S(p,q,r0,r0*.88,r1,r1*.88,[0,1,0],{c0:1,c1:1});p=q;});});
+    /* pouce : base, phalanges ; refermé, il se pose sur le dos de la main de l'autre */
+    const TH=open?[[.12,.3,-.08],[.42,.55,-.04],[.66,.72,.0],[.86,.82,.02]]:[[.12,.3,-.08],[.44,.5,.02],[.72,.52,.24],[.96,.46,.32]];
+    [[.15,.12],[.12,.105],[.105,.09]].forEach(([r0,r1],j)=>S(TH[j],TH[j+1],r0,r0*.85,r1,r1*.85,Z,{c0:1,c1:1}));
+    return P;};
+  const flip=s=>{const f=p=>[-p[0],p[1],-p[2]];const a=f(s.a),b=f(s.b);return Object.assign({},s,{a,b,d:f(s.d),u:f(s.u),v:f(s.v)});};
+  const HA=hand(0),HO=hand(1),PA=HA.concat(HA.map(flip)),PO=HO.concat(HO.map(flip)),n=HA.length;
+  /* distance approchée à un segment ovale (négative à l'intérieur) */
+  const sdf=(s,p)=>{const q=sub(p,s.a);let t=dot(q,s.d)/s.l;if((t<0&&!s.c0)||(t>1&&!s.c1))return 1;t=t<0?0:t>1?1:t;const w=sub(q,mul(s.d,s.l*t)),ru=s.ru0+(s.ru1-s.ru0)*t,rv=s.rv0+(s.rv1-s.rv0)*t;
+    return(Math.hypot(dot(w,s.u)/ru,dot(w,s.v)/rv)-1)*Math.min(ru,rv);};
+  PA.forEach(s=>{const e=Math.max(s.ru0,s.rv0,s.ru1,s.rv1);s.bb=[Math.min(s.a[0],s.b[0])-e,Math.max(s.a[0],s.b[0])+e,Math.min(s.a[1],s.b[1])-e,Math.max(s.a[1],s.b[1])+e];
+    s.w=s.k*Math.PI*(s.ru0+s.rv0+s.ru1+s.rv1)/2*(s.l+(s.c0+s.c1)*s.ru1);});
+  const inside=(p,skip)=>{for(let j=0;j<PA.length;j++){if(j===skip)continue;const s=PA[j];if(p[0]<s.bb[0]||p[0]>s.bb[1]||p[1]<s.bb[2]||p[1]>s.bb[3])continue;if(sdf(s,p)<-.004)return 1;}return 0;};
+  const W=PA.reduce((a,s)=>a+s.w,0),Lt=nz([-.35,.8,.5]),cam=[0,0,8.4];
+  /* point d'un segment à partir de ses paramètres : même point dans les deux poses */
+  const at=(s,t,an)=>{const tt=t<0?0:t>1?1:t,ru=s.ru0+(s.ru1-s.ru0)*tt,rv=s.rv0+(s.rv1-s.rv0)*tt,r=(s.ru1+s.rv1)/2;
+    let k=1;if(t>1)k=Math.sqrt(Math.max(0,1-((t-1)*s.l/r)**2));if(t<0)k=Math.sqrt(Math.max(0,1-(t*s.l/((s.ru0+s.rv0)/2))**2));
+    const c=Math.cos(an),sn=Math.sin(an),p=add(add(add(s.a,mul(s.d,s.l*t)),mul(s.u,ru*c*k)),mul(s.v,rv*sn*k));
+    const nn=nz(add(add(mul(s.u,c*k/ru),mul(s.v,sn*k/rv)),mul(s.d,(t>1?(t-1):t<0?t:0)*s.l/(r*r))));return[p,nn];};
+  const outA=[],outB=[];let guard=0;
+  while(outA.length<N&&guard++<N*60){let x=R()*W,j=0;while(x>PA[j].w&&j<PA.length-1){x-=PA[j].w;j++;}
+    const s=PA[j],e0=s.c0?-(s.ru0+s.rv0)/2/s.l:0,e1=s.c1?(s.ru1+s.rv1)/2/s.l:0,t=e0+R()*(1+e1-e0),an=R()*TAU;
+    const[p,nn]=at(s,t,an);if(inside(p,j))continue;
+    const vd=nz(sub(cam,p)),nv=dot(nn,vd);
+    let vis=nv>.02;if(vis){/* caché par l'autre main ? on avance vers la caméra */for(let z=.03;z<1.4;z+=.035){const q=add(p,mul(vd,z));if(inside(q,-1)){vis=false;break;}}}
+    if(!vis&&R()>.05)continue;
+    const lam=Math.max(0,dot(nn,Lt)),rim=Math.pow(1-Math.max(0,nv),2.2);let sh=(.16+.7*lam+.45*rim)*(vis?1:.25);sh=Math.min(1,sh*s.sh);
+    if(R()>.18+.82*Math.min(1,sh))continue;
+    const side=j<n?0:1,fing=(j%n)>=6?2:0,ty=7+side+fing;
+    const[po]=at(PO[j],t,an);
+    outA.push([p[0],p[1],p[2],ty+Math.min(.99,sh)]);outB.push([po[0],po[1],po[2],0]);}
+  while(outA.length<N){outA.push([0,0,0,7]);outB.push([0,0,0,0]);}
+  return[mk(i=>outA[i]),mk(i=>outB[i])];}
 
 function dust(){return mk(()=>[(R()-.5)*13,(R()-.5)*8,-4+R()*6,R()<.15?2:0]);}
 
@@ -727,7 +788,7 @@ function initGL(){
   if(!rd.capabilities.maxVertexTextures||(!rd.capabilities.isWebGL2&&!rd.extensions.get('OES_texture_float')))return null;
   const dpr=Math.min(devicePixelRatio||1,small?1.75:1.5);rd.setPixelRatio(dpr);rd.setClearColor(0,0);
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.z=8.4;
-  const B=bulb(),S=[B,brain(),labo(),rocket(),phone(),dust(),handshake()],NS=S.length;
+  const B=bulb(),HS=handshake(),S=[B,brain(),labo(),rocket(),phone(),dust(),HS[0],HS[1]],NS=S.length;
   /* toutes les formes vivent dans une texture : aucune copie pendant le défilement */
   const TW=256,TH=Math.ceil(N/TW),data=new Float32Array(TW*TH*NS*4);
   S.forEach((a,k)=>data.set(a,k*TW*TH*4));
@@ -739,8 +800,8 @@ function initGL(){
   geo.setAttribute('aUV',new THREE.BufferAttribute(uv,2));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
   geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,
-    uniforms:{uTex:{value:tex},uT:{value:0},uS:{value:small?30:28},uP:{value:dpr},uA:{value:1},uF:{value:0},uIA:{value:0},uIB:{value:1},uDV:{value:1/NS},uV:{value:0}},
-    vertexShader:`uniform sampler2D uTex;uniform float uT,uS,uP,uF,uIA,uIB,uDV,uV;attribute float aR;attribute vec2 aUV;varying float vR,vG,vA;
+    uniforms:{uTex:{value:tex},uT:{value:0},uS:{value:small?30:28},uP:{value:dpr},uA:{value:1},uF:{value:0},uIA:{value:0},uIB:{value:1},uDV:{value:1/NS},uV:{value:0},uH:{value:0},uK:{value:0},uIO:{value:NS-1}},
+    vertexShader:`uniform sampler2D uTex;uniform float uT,uS,uP,uF,uIA,uIB,uDV,uV,uH,uK,uIO;attribute float aR;attribute vec2 aUV;varying float vR,vG,vA;
 vec3 mot(vec4 s,inout float g,inout float al){vec3 o=vec3(0.);float ty=floor(s.w+.01);
  if(ty<.5){}
  else if(ty<1.5){g=.55+.45*sin(uT*1.7+aR*6.);}
@@ -748,9 +809,13 @@ vec3 mot(vec4 s,inout float g,inout float al){vec3 o=vec3(0.);float ty=floor(s.w
  else if(ty<3.5){float ph=fract(s.w),d=fract(uT*.17+ph*7.31);o.y=d*2.55;o.x=(.05+.12*d)*sin(uT*2.1+ph*40.);o.z=.05*cos(uT*1.6+ph*30.);al=smoothstep(0.,.05,d)*(1.-smoothstep(.82,1.,d));g=.8;}
  else if(ty<4.5){float d=fract(uT*1.15+aR*13.);o=vec3(s.x*d*1.6,-d*2.,s.z*d*1.6);o.xz+=.12*d*vec2(sin(aR*90.+uT*7.),cos(aR*70.+uT*6.));al=1.-d;g=1.-d*.7;}
  else if(ty<5.5){float d=fract(uT*.2+fract(s.w)*4.);float e=d*d;o=vec3(.25*e,.45*e,1.9*e);al=smoothstep(0.,.08,d)*(1.-smoothstep(.55,1.,d));g=1.;}
- else{float d=fract(uT*.35+aR*5.);o.y=-d*4.2;al=sin(d*3.1416)*.8;g=.2;}
+ else if(ty<6.5){float d=fract(uT*.35+aR*5.);o.y=-d*4.2;al=sin(d*3.1416)*.8;g=.2;}
+ else{/* poignée de main : 7-8 main gauche / droite, 9-10 leurs doigts ; fraction = lumière du point */
+  float sd=(ty<7.5||(ty>8.5&&ty<9.5))?-1.:1.,sh=fract(s.w),ap=smoothstep(0.,.62,uH);
+  o.x=sd*(1.-ap)*1.25;o.y=-.08*(1.-ap)+.055*sin(uT*7.5)*uK;al=.55+1.1*sh;g=sh*sh*.6;}
  return o;}
 void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec2(0.,uIB*uDV));
+ if(B.w>6.5){/* main ouverte, puis les doigts se referment */vec3 O=texture2D(uTex,aUV+vec2(0.,uIO*uDV)).xyz;B.xyz=mix(O,B.xyz,smoothstep(.38,1.,uH));}
  float gA=0.,gB=0.,aA=1.,aB=1.;vec3 pa=A.xyz+mot(A,gA,aA),pb=B.xyz+mot(B,gB,aB);
  float k=smoothstep(0.,1.,clamp(uF*1.6-aR*.6,0.,1.)),e=sin(k*3.1416);
  vec3 p=mix(pa,pb,k);
@@ -761,12 +826,13 @@ void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec
  p+=.025*vec3(sin(uT*1.3+aR*40.),cos(uT*1.1+aR*30.),sin(uT*.9+aR*20.));
  vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
  vG=mix(gA,gB,k);vA=mix(aA,aB,k);vR=aR;
- gl_PointSize=uS*uP*(.3+aR*.7)*(1.+vG*.4)/-mv.z;}`,
+ float sb=.3+aR*.7;if(B.w>6.5)sb=mix(sb,.62+aR*.3,k);/* mains : grain régulier, comme une peau */
+ gl_PointSize=uS*uP*sb*(1.+vG*.4)/-mv.z;}`,
     fragmentShader:`uniform float uA;varying float vR,vG,vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
  float a=smoothstep(.5,.05,d)*.8*uA*vA*(1.+vG*.7);vec3 m=vec3(.72,.96,.82);vec3 c=mix(vR>.8?m:vec3(1.),m,min(1.,vG*1.3));gl_FragColor=vec4(c*a,a);}`});
   const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;
   const g=new THREE.Group();g.add(pts);scene.add(g);
-  const box=$('.gl');let lw=0;
+  const box=$('.gl'),hz=$('.hs-zone');let lw=0;
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(MOB&&w===lw)return;lw=w;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
   size();addEventListener('resize',size);
   const hw=$('.hero .wrap'),hb=$('.hero .bot');let fy=0,fs=1;
@@ -775,7 +841,7 @@ void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec
   fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   const st={m:0,mt:0,mx:0,my:0,tx:0,ty:0,op:1,v:0,vt:0};
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;st.tx=e.clientX/innerWidth-.5;st.ty=e.clientY/innerHeight-.5;},{passive:true});
-  const ss=x=>x<0?0:x>1?1:x*x*(3-2*x),L=NS-1;let last=0;
+  const ss=x=>x<0?0:x>1?1:x*x*(3-2*x),L=NS-2;let last=0;
   /* amortis indépendants de la fréquence d'écran (60, 90, 120 Hz) */
   const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
   function frame(now){
@@ -785,12 +851,18 @@ void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec
     mat.uniforms.uIA.value=mi;mat.uniforms.uIB.value=mi+1;mat.uniforms.uF.value=m-mi;mat.uniforms.uV.value=st.v;
     const wide=innerWidth>860,inDims=ss(m*1.2-.1)*(1-ss(m-4.2)),inEnd=ss((m-5.2)/.8);
     const spin=1-ss(m-4.3)*(1-inEnd);
-    g.rotation.y=Math.sin(t*.3)*.55*spin+t*.04*(1-spin)+st.mx*.45;
-    g.rotation.x=Math.sin(t*.2)*.14*spin+st.my*.25;
-    g.position.x=wide?1.6*inDims+1.85*inEnd:0;
-    const hk=1-ss(m/.7),by=wide?.05:(.55*inDims+(1-inDims)*(m<1?-.1:0)-.45*inEnd),bs=(wide?.9:.64)*(1-.3*inEnd*(wide?0:1));
-    g.position.y=by+(fy-by)*hk;g.scale.setScalar(bs+(fs-bs)*hk);
-    mat.uniforms.uT.value=t;mat.uniforms.uA.value=st.op*(1-.45*ss(m-4.4)+(wide?.3:-.12)*inEnd);
+    const calm=1-.75*inEnd;
+    g.rotation.y=(Math.sin(t*.3)*.55*spin+t*.04*(1-spin))*calm+st.mx*.45*(1-.6*inEnd);
+    g.rotation.x=Math.sin(t*.2)*.14*spin*calm+st.my*.25*(1-.6*inEnd);
+    g.position.x=wide?1.6*inDims*(1-inEnd):0;
+    const hk=1-ss(m/.7),by=wide?.05:(.55*inDims+(1-inDims)*(m<1?-.1:0)),bs=(wide?.9:.64)*(1-.3*inEnd*(wide?0:1));
+    let py=by+(fy-by)*hk,ps=bs+(fs-bs)*hk;
+    if(inEnd>0&&hz){const r=hz.getBoundingClientRect(),H=box.clientHeight,W=box.clientWidth,u=2*cam.position.z*Math.tan(cam.fov*Math.PI/360)/H,
+      zy=(H/2-(r.top+r.height/2))*u,zs=Math.min(r.height*u/1.25,W*u/(wide?3.6:2.7));py+=(zy-py)*inEnd;ps+=(zs-ps)*inEnd;}
+    g.position.y=py;g.scale.setScalar(ps);
+    const hT=inEnd>.92?1:0,uH=mat.uniforms.uH;uH.value=hT?Math.min(1,uH.value+dt/1.9):Math.max(0,uH.value-dt/.7);
+    if(uH.value>=1&&!st.shook){st.shook=1;mat.uniforms.uK.value=1;}if(uH.value<.5)st.shook=0;mat.uniforms.uK.value*=Math.exp(-dt*1.6);
+    mat.uniforms.uT.value=t;mat.uniforms.uA.value=st.op*(1-.45*ss(m-4.4)+(wide?.5:.42)*inEnd);
     rd.render(scene,cam);
   }
   return{st,frame};
