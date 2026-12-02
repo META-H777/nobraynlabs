@@ -8,3 +8,10 @@ Poignée de main de la section Contact
 
    python3 pts.py modele.glb 9000
    Réglages par variables d'environnement : HW (demi-largeur), LX/LY/LZ (lumière), AOK/AOD/RA (creux), WC/WS (densité au centre).
+
+Approche des deux mains (02/12/2026)
+4. Deuxième photo : les deux mains ouvertes juste avant la prise, puis son modèle 3D (Meshy 7).
+5. gen3.py : tire les points des deux modèles et apparie chaque point de main ouverte à un point
+   de la même main dans la poignée de main. Sortie : hands.b64 (8 valeurs par point).
+
+   python3 gen3.py serree.glb ouvertes.glb 9000
