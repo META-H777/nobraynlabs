@@ -232,10 +232,14 @@ h1,h2,h3,.menu a,.mrow span,.pre .pn{text-transform:uppercase;font-weight:500;le
 .hero h1{font-size:clamp(36px,5.6vw,92px);font-weight:500;letter-spacing:.05em;line-height:1}
 .hero .sub{margin-top:clamp(16px,2.2vh,24px);font:500 clamp(11px,.9vw,13px)/1.5 var(--disp);letter-spacing:.3em;text-transform:uppercase;color:#fff}
 .hero .btn{min-width:220px}
+/* l'espacement des lettres ajoute un blanc après la dernière : on le compense pour un centrage parfait */
+.hero h1{text-indent:.05em}.hero .sub{text-indent:.3em}
+@media(max-width:520px){.hero .sub{text-indent:.14em}}
 /* « aucune limite » écrit en milliers de points, comme l'ampoule */
-.dots{display:inline-block;vertical-align:top;position:relative}
+.dots{display:inline-block;position:relative}
 .dots canvas{display:none;position:absolute;pointer-events:none}
-.dots.on .dtx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dots .dtx{white-space:nowrap}
+.dots.on .dtx{color:transparent}
 .dots.on canvas{display:block}
 .hmeta{position:absolute;left:var(--pad);right:var(--padR);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(28px,5vh,56px));display:flex;justify-content:space-between;pointer-events:none;font:500 11px/1 var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
 @media(max-width:860px){.hmeta{display:none}.hero .btn{min-width:0;flex:1}.hero .btns{width:100%;max-width:420px;flex-wrap:nowrap}.hero .kick{letter-spacing:.24em}.hero h1{font-size:clamp(30px,9vw,50px)}}
@@ -556,15 +560,14 @@ $$('.split').forEach(el=>{const t=el.textContent.trim();el.setAttribute('aria-la
 /* « aucune limite » : même taille que la phrase, mais écrit en poussière de points qui se rassemble, scintille et s'écarte sous la souris */
 {const box=$('#dots');if(box){const cv=box.querySelector('canvas'),cx=cv.getContext('2d');let P=[],W=0,H=0,pad=0,dpr=1,t0=0,raf=0,mxp=-1e4,myp=-1e4;
 const build=()=>{const cs=getComputedStyle(box.parentNode),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,lh=parseFloat(cs.lineHeight)||fs*1.5,txt='AUCUNE LIMITE';
-  dpr=Math.max(2,Math.min(3,devicePixelRatio||1));const f=cs.fontWeight+' '+fs+'px '+cs.fontFamily;cx.font=f;
-  let w=0;for(const c of txt)w+=cx.measureText(c).width+ls;W=Math.ceil(w);H=Math.ceil(lh);pad=Math.ceil(fs*2.2);
-  const o=document.createElement('canvas');o.width=Math.ceil(W*dpr);o.height=Math.ceil(H*dpr);const ox=o.getContext('2d');ox.scale(dpr,dpr);ox.font=f;ox.fillStyle='#fff';ox.textBaseline='alphabetic';
+  dpr=Math.max(2,Math.min(3,devicePixelRatio||1));const f=cs.fontWeight+' '+fs+'px '+cs.fontFamily;/* mesure hors page : un canvas dans la phrase hériterait de son espacement */const mc=document.createElement('canvas').getContext('2d');mc.font=f;if('letterSpacing' in mc)mc.letterSpacing='0px';
+  let w=0;for(const c of txt)w+=mc.measureText(c).width+ls;/* la place réelle du texte dans la phrase : le centrage reste exact sur tous les navigateurs */const tb=box.querySelector('.dtx').getBoundingClientRect();W=Math.max(1,Math.round(tb.width));H=Math.max(1,Math.round(tb.height)||Math.ceil(lh));const sxk=W/w;pad=Math.ceil(fs*2.2);
+  const o=document.createElement('canvas');o.width=Math.ceil(W*dpr);o.height=Math.ceil(H*dpr);const ox=o.getContext('2d');ox.setTransform(dpr*sxk,0,0,dpr,0,0);ox.font=f;if('letterSpacing' in ox)ox.letterSpacing='0px';ox.fillStyle='#fff';ox.textBaseline='alphabetic';
   const m=ox.measureText('H'),fa=m.fontBoundingBoxAscent||fs*.8,fd=m.fontBoundingBoxDescent||fs*.2,by=(H-(fa+fd))/2+fa;
   let x=0;for(const c of txt){ox.fillText(c,x,by);x+=ox.measureText(c).width+ls;}
   const d=ox.getImageData(0,0,o.width,o.height).data;P=[];
   for(let y=0;y<o.height;y++)for(let x=0;x<o.width;x++){const al=d[(y*o.width+x)*4+3];if(al>90&&Math.random()<.62){const r=Math.random(),an=Math.random()*6.2832,l=(.3+Math.random())*W*.55;
     P.push({x:pad+(x+.5)/dpr,y:pad+(y+.5)/dpr,r,sx:pad+W/2+Math.cos(an)*l,sy:pad+H/2+Math.sin(an)*l*.5,ox:0,oy:0});}}
-  box.style.width=W+'px';box.style.height=H+'px';
   cv.width=Math.ceil((W+2*pad)*dpr);cv.height=Math.ceil((H+2*pad)*dpr);cv.style.width=(W+2*pad)+'px';cv.style.height=(H+2*pad)+'px';cv.style.left=cv.style.top=(-pad)+'px';
   box.classList.add('on');};
 const draw=now=>{raf=0;const t=(now-t0)/1000;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W+2*pad,H+2*pad);const R=pad*.8;
@@ -579,7 +582,7 @@ const draw=now=>{raf=0;const t=(now-t0)/1000;cx.setTransform(dpr,0,0,dpr,0,0);cx
   if(!RM&&scrollY<innerHeight*1.1)raf=requestAnimationFrame(draw);};
 const go=()=>{if(!raf&&scrollY<innerHeight*1.1)raf=requestAnimationFrame(draw);};
 const start=()=>{try{build();}catch(e){return;}t0=performance.now()+(FX?900:0);go();};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('500 13px Barlow'),document.fonts.ready]).catch(()=>0):Promise.resolve()).then(start);
 addEventListener('scroll',go,{passive:true});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=cv.getBoundingClientRect();mxp=e.clientX-b.left;myp=e.clientY-b.top;go();},{passive:true});
 let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)<2)return;rw=innerWidth;build();t0=performance.now()-3000;go();});}}
