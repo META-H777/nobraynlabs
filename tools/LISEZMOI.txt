@@ -1,3 +1,10 @@
-Modèle de main : WebXR Input Profiles (generic-hand), https://github.com/immersive-web/webxr-input-profiles
-Copyright © W3C. Licence : W3C Software and Document License, https://www.w3.org/copyright/software-license/
-Générer : node tools/gen2.js 9000 hands.b64 (le résultat est collé dans index.html, fonction handshake)
+Poignée de main de la section Contact
+
+1. Photo réaliste de deux mains qui se serrent, sur fond noir (Higgsfield, GPT Image 2.6).
+2. Modèle 3D texturé tiré de cette photo (Higgsfield, Meshy 7, 40 000 triangles).
+3. pts.py : lit le modèle (.glb), garde les surfaces vues par la caméra, calcule la lumière
+   (texture, éclairage, creux entre les doigts plus sombres) et tire 9 000 points.
+   Sortie : hands.b64, à coller dans index.html (const H dans handshake()).
+
+   python3 pts.py modele.glb 9000
+   Réglages par variables d'environnement : HW (demi-largeur), LX/LY/LZ (lumière), AOK/AOD/RA (creux), WC/WS (densité au centre).
