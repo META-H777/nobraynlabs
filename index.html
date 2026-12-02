@@ -311,6 +311,11 @@ img.ico{height:auto}
   .app-info{grid-template-columns:repeat(2,minmax(0,1fr))}.app-info div:nth-child(3){border-left:0}.app-info div:nth-child(n+3){border-top:1px solid var(--line)}
   .app.mini{grid-template-columns:auto minmax(0,1fr);}.app.mini .pill{grid-column:2;justify-self:start}}
 
+.app-hero{border-top:1px solid var(--line);padding-top:clamp(22px,3vh,30px)}
+.app-hero .skick{color:var(--mint)}
+.app-claim{font:500 clamp(22px,2.6vw,40px)/1.18 var(--disp);letter-spacing:.04em;text-transform:uppercase;color:#fff;max-width:28ch}
+.app-claim em{font-style:normal;white-space:nowrap;color:var(--mint)}
+.app-note{margin-top:14px;font-size:13px;color:var(--soft)}
 /* collaborations : quatre colonnes à filets, numérotées */
 .collab .grid4{gap:0;border-top:1px solid var(--line)}
 .co{position:relative;border:0;border-radius:0;background:none;padding:30px 26px 34px;gap:14px}
@@ -442,6 +447,11 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
           </div>
           <div class="app-get"><a class="pill" href="petite-france/index.html">Découvrir</a><span class="pill-note">Bientôt sur iPhone et Android</span></div>
         </div>
+        <div class="app-hero">
+          <p class="skick"><i></i>Au-delà du jeu</p>
+          <p class="app-claim">Un jeu unique, pensé pour financer la restauration du patrimoine français. <em>En jouant.</em></p>
+          <p class="app-note">Projet de cagnotte en préparation : aucune convention n'est signée à ce jour.</p>
+        </div>
         <dl class="app-info">
           <div><dt>Prix</dt><dd>Gratuit</dd></div>
           <div><dt>Catégorie</dt><dd>Jeu</dd></div>
@@ -455,8 +465,9 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
           <img src="petite-france/img/t-decor.jpg" alt="Arbres et décors" width="720" height="1558" loading="lazy" decoding="async">
           <img src="petite-france/img/t-imprevu.jpg" alt="Un imprévu : le four s'emballe" width="720" height="1558" loading="lazy" decoding="async">
         </div>
+        <!-- avis : à remplir uniquement avec de vraies citations, sourcées et autorisées -->
         <div class="app-foot">
-          <p>Rallumez le four du village. Faites grandir le bourg. Tenez tête au promoteur.</p>
+          <p>Rallumez le four, faites grandir le village, et chaque partie aide le vrai patrimoine.</p>
           <div class="app-links"><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
         </div>
       </article>
@@ -478,32 +489,32 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
   <div class="wrap">
     <div class="head">
       <div><p class="skick"><i></i>Ensemble</p><h2 class="split">Collaborations</h2></div>
-      <p>Les grandes idées se construisent à plusieurs.</p>
+      <p>Particuliers, pros, organisations, territoires, pays. Les grandes idées se construisent à plusieurs, et tout est possible.</p>
     </div>
     <div class="grid4">
       <div class="co">
         <span class="no">01</span>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M7 33l4-11 16-16 7 7-16 16Z"/><path d="M23 10l7 7"/></svg>
-        <h3>Créatifs</h3>
-        <p>Illustration, 3D, musique, sons. Votre univers mérite une app.</p>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="13" r="6"/><path d="M8 35c1.5-7 6.3-11 12-11s10.5 4 12 11"/></svg>
+        <h3>Particuliers</h3>
+        <p>Une idée d'app qui vous trotte dans la tête ? On la construit avec vous, de A à Z.</p>
       </div>
       <div class="co">
         <span class="no">02</span>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13L6 20l8 7M26 13l8 7-8 7M22 9l-4 22"/></svg>
-        <h3>Studios indés</h3>
-        <p>Co-développement et partage de savoir-faire.</p>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="12" width="30" height="21" rx="3"/><path d="M15 12V8h10v4M5 21h30"/></svg>
+        <h3>Professionnels</h3>
+        <p>Artisans, commerces, entreprises, créatifs : une app à votre image, pour vos clients ou vos équipes.</p>
       </div>
       <div class="co">
         <span class="no">03</span>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><rect x="12" y="4" width="16" height="32" rx="4"/><path d="M17 30h6"/><path d="M16 17l3 3 6-7" stroke-linecap="round"/></svg>
-        <h3>Testeurs</h3>
-        <p>Jouez avant tout le monde. Premiers tests début 2027.</p>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="14" r="4.5"/><circle cx="27" cy="14" r="4.5"/><path d="M4 32c1-5.5 4.4-8.5 9-8.5s8 3 9 8.5M18 32c1-5.5 4.4-8.5 9-8.5s8 3 9 8.5"/></svg>
+        <h3>Organisations</h3>
+        <p>Associations, fondations, écoles, studios : porter une cause ou un message, par le jeu.</p>
       </div>
       <div class="co">
         <span class="no">04</span>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M5 35h30M8 35V19l12-9 12 9v16"/><path d="M17 35v-8h6v8"/></svg>
-        <h3>Lieux et associations</h3>
-        <p>Faire découvrir un territoire ou une cause, par le jeu.</p>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c4 4 6 9 6 14s-2 10-6 14c-4-4-6-9-6-14s2-10 6-14Z"/></svg>
+        <h3>Territoires et pays</h3>
+        <p>Villes, régions, offices de tourisme, institutions : faire découvrir un territoire autrement.</p>
       </div>
     </div>
   </div>
@@ -701,6 +712,13 @@ function phone(){
     return rot(ix+x,iy+y,.08,(i*7)%5===0?1:i%3===0?2:0);}
   const i=[1,6,10,13][Math.floor(R()*4)],[ix,iy]=icons[i],h=.11;return rot(ix+J(2*h),iy+J(2*h),.09,5+(i%4)*.24);});}
 
+function handshake(){/* poignée de main dessinée en traits, puis transformée en points avec un peu de relief */
+  const c=document.createElement('canvas'),S2=480;c.width=c.height=S2;const x=c.getContext('2d');x.scale(S2/24,S2/24);x.strokeStyle='#fff';x.lineWidth=1.25;x.lineCap=x.lineJoin='round';
+  ['m11 17 2 2a1 1 0 1 0 3-3','m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4','m21 3 1 11h-2','M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3','M3 4h8'].forEach(d=>x.stroke(new Path2D(d)));
+  const d=x.getImageData(0,0,S2,S2).data,px=[];for(let y=0;y<S2;y+=2)for(let i=0;i<S2;i+=2)if(d[(y*S2+i)*4+3]>120)px.push(i,y);
+  const n=px.length/2;return mk(()=>{if(!n)return[0,0,0,0];const k=Math.floor(R()*n),u=px[k*2]+R()*2,v=px[k*2+1]+R()*2;
+    return[(u/S2-.5)*4.4,(.5-v/S2)*4.4+.1,J(.28),R()<.12?2:R()<.06?1:0];});}
+
 function dust(){return mk(()=>[(R()-.5)*13,(R()-.5)*8,-4+R()*6,R()<.15?2:0]);}
 
 function initGL(){
@@ -709,7 +727,7 @@ function initGL(){
   if(!rd.capabilities.maxVertexTextures||(!rd.capabilities.isWebGL2&&!rd.extensions.get('OES_texture_float')))return null;
   const dpr=Math.min(devicePixelRatio||1,small?1.75:1.5);rd.setPixelRatio(dpr);rd.setClearColor(0,0);
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.z=8.4;
-  const B=bulb(),S=[B,brain(),labo(),rocket(),phone(),dust(),B],NS=S.length;
+  const B=bulb(),S=[B,brain(),labo(),rocket(),phone(),dust(),handshake()],NS=S.length;
   /* toutes les formes vivent dans une texture : aucune copie pendant le défilement */
   const TW=256,TH=Math.ceil(N/TW),data=new Float32Array(TW*TH*NS*4);
   S.forEach((a,k)=>data.set(a,k*TW*TH*4));
@@ -769,7 +787,7 @@ void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec
     const spin=1-ss(m-4.3)*(1-inEnd);
     g.rotation.y=Math.sin(t*.3)*.55*spin+t*.04*(1-spin)+st.mx*.45;
     g.rotation.x=Math.sin(t*.2)*.14*spin+st.my*.25;
-    g.position.x=wide?1.6*inDims+2.2*inEnd:0;
+    g.position.x=wide?1.6*inDims+1.85*inEnd:0;
     const hk=1-ss(m/.7),by=wide?.05:(.55*inDims+(1-inDims)*(m<1?-.1:0)-.45*inEnd),bs=(wide?.9:.64)*(1-.3*inEnd*(wide?0:1));
     g.position.y=by+(fy-by)*hk;g.scale.setScalar(bs+(fs-bs)*hk);
     mat.uniforms.uT.value=t;mat.uniforms.uA.value=st.op*(1-.45*ss(m-4.4)+(wide?.3:-.12)*inEnd);
