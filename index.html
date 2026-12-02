@@ -343,7 +343,7 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
 .contact .wrap:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
 .contact .wrap:first-child h2{margin-inline:auto}
 .contact .k.skick{justify-content:center}
-.hs-zone{width:100%;height:clamp(220px,38vh,400px);margin-top:clamp(8px,2vh,24px)}
+.hs-zone{width:100%;height:clamp(240px,40vh,430px);margin-block:clamp(10px,3vh,34px)}
 @media(max-width:860px){.hs-zone{height:clamp(170px,27vh,260px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -582,8 +582,8 @@ label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-trans
   <div class="wrap">
     <p class="k skick"><i></i>Contact</p>
     <h2 class="split">Rêvons plus grand, ensemble.</h2>
-    <a class="mail" href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a>
     <div class="hs-zone" aria-hidden="true"></div>
+    <a class="mail" href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a>
   </div>
   <div class="wrap" style="width:100%">
     <div class="cinfo">
@@ -719,36 +719,45 @@ function phone(){
     return rot(ix+x,iy+y,.08,(i*7)%5===0?1:i%3===0?2:0);}
   const i=[1,6,10,13][Math.floor(R()*4)],[ix,iy]=icons[i],h=.11;return rot(ix+J(2*h),iy+J(2*h),.09,5+(i%4)*.24);});}
 
-/* collaboration : deux engrenages en métal qui s'emboîtent et s'entraînent */
-const GE=(()=>{const SC=.7,al=20*Math.PI/180,D=1.643,ty=.3,tx=-.55;
-  const cy=Math.cos(tx),sy=Math.sin(tx),cx=Math.cos(ty),sx=Math.sin(ty);
-  /* inclinaison fixe (on voit l'épaisseur) : T = Rx(ty)·Ry(tx) */
+/* collaboration : deux engrenages en métal usiné qui s'emboîtent et s'entraînent */
+const GE=(()=>{const SC=.64,al=20*Math.PI/180,D=1.625,ax=.32,ay=.36;
+  const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+  /* inclinaison fixe (on voit l'épaisseur) : T = Rx·Ry */
   const T=[cy,0,sy, sx*sy,cx,-sx*cy, -cx*sy,sx,cx*cy];
   const tr=v=>[T[0]*v[0]+T[1]*v[1]+T[2]*v[2],T[3]*v[0]+T[4]*v[1]+T[5]*v[2],T[6]*v[0]+T[7]*v[1]+T[8]*v[2]];
-  const cA=[-.5935*SC,-.1025*SC,0],cB=[cA[0]+D*Math.cos(al)*SC,cA[1]+D*Math.sin(al)*SC,0];
-  const A={n:14,tip:1.085,root:.9,rim:.78,hub:.27,bore:.11,sp:5,sw:.075,ph:al,c:cA},
-        B={n:9,tip:.728,root:.543,rim:.44,hub:.18,bore:.07,sp:4,sw:.062,ph:al+Math.PI+Math.PI/9,c:cB};
-  return{SC,T,tr,A,B,pc:tr([cA[0]+Math.cos(al)*SC,cA[1]+Math.sin(al)*SC,.14*SC])};})();
-function gears(){const{SC,tr,A,B}=GE,hz=.14,L=(()=>{const v=[-.5,.6,.65],l=Math.hypot(...v);return v.map(x=>x/l);})();
-  const rout=(g,f)=>{let u=((f-g.ph)*g.n/TAU)%1;if(u<0)u+=1;const d=Math.min(u,1-u),wT=.15,wR=.29;
+  const cA=[-.576*SC,-.09*SC,0],cB=[cA[0]+D*Math.cos(al)*SC,cA[1]+D*Math.sin(al)*SC,0];
+  const A={n:16,tip:1.07,root:.91,rim:.8,hub:.27,bore:.085,holes:6,hr:.535,hrr:.13,ph:al,c:cA},
+        B={n:10,tip:.695,root:.535,rim:.45,hub:.175,bore:.06,holes:5,hr:.315,hrr:.07,ph:al+Math.PI+Math.PI/10,c:cB};
+  /* le grand tourne dans le sens des aiguilles d'une montre : au contact les dents descendent, les étincelles tombent */
+  return{SC,T,tr,A,B,pc:tr([cA[0]+Math.cos(al)*SC,cA[1]+Math.sin(al)*SC,.13*SC]),tg:tr([Math.sin(al),-Math.cos(al),0])};})();
+function gears(){const{SC,tr,A,B,pc}=GE,hz=.13,L=(()=>{const v=[-.45,.65,.6],l=Math.hypot(...v);return v.map(x=>x/l);})();
+  const rout=(g,f)=>{let u=((f-g.ph)*g.n/TAU)%1;if(u<0)u+=1;const d=Math.min(u,1-u),wT=.14,wR=.3;
     if(d<wT)return g.tip;if(d>wR)return g.root;let t=(wR-d)/(wR-wT);t=t*t*(3-2*t);return g.root+(g.tip-g.root)*t;};
-  const solid=(g,x,y)=>{const r=Math.hypot(x,y),f=Math.atan2(y,x);if(r>rout(g,f)||r<g.bore)return 0;
-    if(g.sp&&r>g.hub&&r<g.rim){let a=((f-g.ph)*g.sp/TAU)%1;if(a<0)a+=1;const ad=Math.min(a,1-a)*TAU/g.sp;if(r*Math.sin(ad)>g.sw)return 0;}
-    if(g.holes)for(let k=0;k<g.holes;k++){const t=g.ph+k*TAU/g.holes;if(Math.hypot(x-g.hr*Math.cos(t),y-g.hr*Math.sin(t))<g.hrr)return 0;}
-    return 1;};
-  const edge=(g,x,y,e)=>{for(let k=0;k<8;k++){const t=k*TAU/8;if(!solid(g,x+e*Math.cos(t),y+e*Math.sin(t)))return 1;}return 0;};
-  const face=(g,ty)=>{for(;;){const r=g.tip*Math.sqrt(R()),t=R()*TAU,x=r*Math.cos(t),y=r*Math.sin(t);if(!solid(g,x,y))continue;
-      const boss=r<g.hub*.92&&r>g.bore*1.15,z=hz+(boss?.05:0);
-      /* métal tourné : fines stries concentriques, arêtes qui accrochent la lumière */
-      let sh=.4+.07*Math.sin(r*150)+.05*Math.sin(r*37)+(boss?.14:0)+(edge(g,x,y,.024)?.48:0);
-      const p=tr([g.c[0]+x*SC,g.c[1]+y*SC,z*SC]);return[p[0],p[1],p[2],ty+Math.min(.98,Math.max(0,sh))];}};
-  const side=(g,ty)=>{for(;;){const r=g.tip*Math.sqrt(R()),t=R()*TAU,x=r*Math.cos(t),y=r*Math.sin(t);
-      if(!solid(g,x,y)||!edge(g,x,y,.012))continue;
-      let nx=0,ny=0;for(let k=0;k<12;k++){const a=k*TAU/12;if(!solid(g,x+.02*Math.cos(a),y+.02*Math.sin(a))){nx+=Math.cos(a);ny+=Math.sin(a);}}
-      const nl=Math.hypot(nx,ny)||1,n=tr([nx/nl,ny/nl,0]);if(n[2]<-.08)continue;
-      const z=(R()*2-1)*hz,lam=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
-      const p=tr([g.c[0]+x*SC,g.c[1]+y*SC,z*SC]);return[p[0],p[1],p[2],ty+Math.min(.98,.1+.62*lam)];}};
-  return mk(()=>{const u=R();return u<.44?face(A,7):u<.62?side(A,9):u<.86?face(B,8):side(B,10);});}
+  /* hauteur de la surface : jante pleine, voile creusé et percé, moyeu en relief, alésage */
+  const H=(g,x,y)=>{const r=Math.hypot(x,y);if(r<g.bore||r>rout(g,Math.atan2(y,x)))return null;
+    for(let k=0;k<g.holes;k++){const t=g.ph+(k+.5)*TAU/g.holes;if(Math.hypot(x-g.hr*Math.cos(t),y-g.hr*Math.sin(t))<g.hrr)return null;}
+    return r<g.hub?hz+.05:r<g.rim?hz-.06:hz;};
+  const P=(g,x,y,z)=>tr([g.c[0]+x*SC,g.c[1]+y*SC,z*SC]);
+  const disk=g=>{const r=g.tip*Math.sqrt(R()),t=R()*TAU;return[r*Math.cos(t),r*Math.sin(t),r];};
+  const face=(g,ty)=>{for(;;){const[x,y,r]=disk(g),z=H(g,x,y);if(z===null)continue;
+      let e=0;for(let k=0;k<8;k++){const t=k*TAU/8,q=H(g,x+.022*Math.cos(t),y+.022*Math.sin(t));if(q===null||q<z-.01){e=1;break;}}
+      /* métal tourné : stries concentriques fines ; arêtes chanfreinées qui accrochent la lumière ; voile plus sombre */
+      let sh=(z>hz+.01?.56:z<hz-.01?.22:.44)+.06*Math.sin(r*170)+.03*Math.sin(r*41)+(e?.2:0);
+      const p=P(g,x,y,z);return[p[0],p[1],p[2],ty+Math.min(.97,Math.max(.02,sh))];}};
+  const wall=(g,ty)=>{for(;;){const[x,y]=disk(g),z=H(g,x,y);if(z===null)continue;const t=R()*TAU,c=Math.cos(t),s=Math.sin(t),q=H(g,x+.014*c,y+.014*s);
+      if(q!==null&&q>=z-.01)continue;const n=tr([c,s,0]);if(n[2]<-.1)continue;
+      const z0=q===null?-hz:q,zz=z0+R()*(z-z0),lam=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+      const p=P(g,x,y,zz);return[p[0],p[1],p[2],ty+Math.min(.97,.08+.6*lam*lam+.1*(zz-z0)/(z-z0+1e-6))];}};
+  /* arêtes vives : un trait net sur tout le contour du dessus (dents, perçages, moyeu), comme un dessin technique */
+  const rim=(g,ty)=>{for(;;){const[x,y]=disk(g),z=H(g,x,y);if(z===null)continue;const t=R()*TAU,q=H(g,x+.01*Math.cos(t),y+.01*Math.sin(t));
+      if(q!==null&&q>=z-.01)continue;const p=P(g,x,y,z);return[p[0],p[1],p[2],ty+.78+R()*.18];}};
+  /* axe : bague lumineuse autour de l'alésage et pointe centrale */
+  const axle=(g,ty)=>{const u=R();if(u<.7){const t=R()*TAU,r=g.bore*(1.02+R()*.25),p=P(g,r*Math.cos(t),r*Math.sin(t),hz+.06);return[p[0],p[1],p[2],ty+.9];}
+    const r=g.bore*.6*Math.sqrt(R()),t=R()*TAU,p=P(g,r*Math.cos(t),r*Math.sin(t),hz+.12*R());return[p[0],p[1],p[2],ty+.6];};
+  return mk(()=>{const u=R();
+    if(u<.4)return face(A,7);if(u<.5)return rim(A,7);if(u<.57)return wall(A,9);if(u<.595)return axle(A,11);
+    if(u<.815)return face(B,8);if(u<.885)return rim(B,8);if(u<.93)return wall(B,10);if(u<.95)return axle(B,12);
+    return[pc[0],pc[1],pc[2],13+R()*.97];});}
 
 function dust(){return mk(()=>[(R()-.5)*13,(R()-.5)*8,-4+R()*6,R()<.15?2:0]);}
 
@@ -770,8 +779,8 @@ function initGL(){
   geo.setAttribute('aUV',new THREE.BufferAttribute(uv,2));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
   geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,
-    uniforms:{uTex:{value:tex},uT:{value:0},uS:{value:small?30:28},uP:{value:dpr},uA:{value:1},uF:{value:0},uIA:{value:0},uIB:{value:1},uDV:{value:1/NS},uV:{value:0},uH:{value:0},uK:{value:0},uIO:{value:NS-1},uGT:{value:new THREE.Matrix3().set(...GE.T)},uGI:{value:new THREE.Matrix3().set(...GE.T).transpose()},uCA:{value:new THREE.Vector3(...GE.A.c)},uCB:{value:new THREE.Vector3(...GE.B.c)},uPC:{value:new THREE.Vector3(...GE.pc)}},
-    vertexShader:`uniform sampler2D uTex;uniform float uT,uS,uP,uF,uIA,uIB,uDV,uV,uH,uK,uIO;uniform mat3 uGT,uGI;uniform vec3 uCA,uCB,uPC;attribute float aR;attribute vec2 aUV;varying float vR,vG,vA;
+    uniforms:{uTex:{value:tex},uT:{value:0},uS:{value:small?30:28},uP:{value:dpr},uA:{value:1},uF:{value:0},uIA:{value:0},uIB:{value:1},uDV:{value:1/NS},uV:{value:0},uH:{value:0},uK:{value:0},uIO:{value:NS-1},uGT:{value:new THREE.Matrix3().set(...GE.T)},uGI:{value:new THREE.Matrix3().set(...GE.T).transpose()},uCA:{value:new THREE.Vector3(...GE.A.c)},uCB:{value:new THREE.Vector3(...GE.B.c)},uTG:{value:new THREE.Vector3(...GE.tg)}},
+    vertexShader:`uniform sampler2D uTex;uniform float uT,uS,uP,uF,uIA,uIB,uDV,uV,uH,uK,uIO;uniform mat3 uGT,uGI;uniform vec3 uCA,uCB,uTG;attribute float aR;attribute vec2 aUV;varying float vR,vG,vA;
 vec3 mot(vec4 s,inout float g,inout float al){vec3 o=vec3(0.);float ty=floor(s.w+.01);
  if(ty<.5){}
  else if(ty<1.5){g=.55+.45*sin(uT*1.7+aR*6.);}
@@ -780,16 +789,19 @@ vec3 mot(vec4 s,inout float g,inout float al){vec3 o=vec3(0.);float ty=floor(s.w
  else if(ty<4.5){float d=fract(uT*1.15+aR*13.);o=vec3(s.x*d*1.6,-d*2.,s.z*d*1.6);o.xz+=.12*d*vec2(sin(aR*90.+uT*7.),cos(aR*70.+uT*6.));al=1.-d;g=1.-d*.7;}
  else if(ty<5.5){float d=fract(uT*.2+fract(s.w)*4.);float e=d*d;o=vec3(.25*e,.45*e,1.9*e);al=smoothstep(0.,.08,d)*(1.-smoothstep(.55,1.,d));g=1.;}
  else if(ty<6.5){float d=fract(uT*.35+aR*5.);o.y=-d*4.2;al=sin(d*3.1416)*.8;g=.2;}
- else{/* engrenages : 7-8 faces du grand et du petit, 9-10 leurs tranches ; fraction = lumière du point */
-  bool gA=ty<7.5||(ty>8.5&&ty<9.5);float sd=gA?-1.:1.,sh=fract(s.w),ap=smoothstep(0.,1.,uH);
-  float th=gA?uT*.42:-uT*.42*14./9.;vec3 l=uGI*s.xyz-(gA?uCA:uCB);
+ else if(ty>12.5){/* gerbe d'étincelles au contact : projetées dans le sens des dents, puis retombent */
+  float ph=fract(s.w),d=fract(uT*.85+ph*7.31),v=.5+.9*fract(ph*13.7),ap=smoothstep(.55,1.,uH);
+  vec3 sp=vec3(sin(ph*91.),cos(ph*57.),sin(ph*33.))*.5;
+  o=(uTG*v+sp)*d*.9+vec3(0.,-1.1*d*d,0.);al=(1.-d)*(1.-d)*ap*1.8;g=1.6*(1.-d*.5);}
+ else{/* engrenages : 7-8 faces du grand et du petit, 9-10 leurs flancs, 11-12 leurs axes ; fraction = lumière du point */
+  bool gA=mod(ty,2.)>.5;float sd=gA?-1.:1.,sh=fract(s.w),ap=smoothstep(0.,1.,uH);
+  float th=gA?-uT*.4:uT*.4*1.6;vec3 l=uGI*s.xyz-(gA?uCA:uCB);
   float cs=cos(th),sn=sin(th);vec3 l2=vec3(cs*l.x-sn*l.y,sn*l.x+cs*l.y,l.z);
   o=uGT*(l2-l);o.x+=sd*(1.-ap)*1.05;o.y+=sd*(1.-ap)*.12;
-  /* reflet du métal : fixe pendant que la pièce tourne */
-  float fc=ty<8.5?1.:0.,sp=fc*pow(abs(cos(atan(l2.y,l2.x)-.85)),10.)*.8;
-  /* étincelle au point de contact des dents */
-  float dc=length((s.xyz+o).xy-uPC.xy),spk=smoothstep(.55,1.,ap)*smoothstep(.14,0.,dc)*pow(.5+.5*sin(uT*31.+aR*70.),3.);
-  al=.32+1.2*sh+sp+spk;g=sh*sh*.45+sp+spk*1.6;}
+  if(ty>10.5){al=1.1;g=.75+.25*sin(uT*2.2+aR*30.);}
+  else{/* reflet du métal : il reste en place pendant que la pièce tourne */
+   float fc=ty<8.5?1.:0.,a2=atan(l2.y,l2.x),sp=fc*(pow(abs(cos(a2-.85)),10.)*.75+pow(abs(cos(a2+.7)),24.)*.3);
+   al=.28+1.25*sh+sp;g=sh*sh*.35+sp*.7;}}
  return o;}
 void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec2(0.,uIB*uDV));
  float gA=0.,gB=0.,aA=1.,aB=1.;vec3 pa=A.xyz+mot(A,gA,aA),pb=B.xyz+mot(B,gB,aB);
@@ -802,7 +814,7 @@ void main(){vec4 A=texture2D(uTex,aUV+vec2(0.,uIA*uDV)),B=texture2D(uTex,aUV+vec
  p+=.025*(B.w>6.5?1.-.85*k:1.)*vec3(sin(uT*1.3+aR*40.),cos(uT*1.1+aR*30.),sin(uT*.9+aR*20.));/* sur les engrenages, le frémissement reste discret pour garder les détails */
  vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
  vG=mix(gA,gB,k);vA=mix(aA,aB,k);vR=aR;
- float sb=.3+aR*.7;if(B.w>6.5)sb=mix(sb,.62+aR*.3,k);/* engrenages : grain régulier, comme du métal */
+ float sb=.3+aR*.7;if(B.w>12.5)sb=mix(sb,.28+aR*.3,k);else if(B.w>6.5)sb=mix(sb,.4+aR*.3,k);/* engrenages : grain régulier, comme du métal */
  gl_PointSize=uS*uP*sb*(1.+vG*.4)/-mv.z;}`,
     fragmentShader:`uniform float uA;varying float vR,vG,vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
  float a=smoothstep(.5,.05,d)*.8*uA*vA*(1.+vG*.7);vec3 m=vec3(.72,.96,.82);vec3 c=mix(vR>.8?m:vec3(1.),m,min(1.,vG*1.3));gl_FragColor=vec4(c*a,a);}`});
