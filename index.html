@@ -262,6 +262,78 @@ h1,h2,h3,.menu a,.mrow span,.pre .pn{text-transform:uppercase;font-weight:500;le
 .hint,.foot{font-size:11.5px}
 .mail{letter-spacing:.02em}
 @media(max-width:520px){.btn{font-size:11px;padding:10px 12px;letter-spacing:.08em}.hero .sub{letter-spacing:.14em}}
+/* ---------- bas du site, même langage que le haut : nuit, filets fins, capitales espacées, beaucoup d'air ---------- */
+.skick{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:500 11.5px/1 var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.skick i{width:28px;height:1px;background:var(--mint)}
+.head .skick{justify-self:start;max-width:none;font-size:11.5px;color:var(--soft)}
+img.ico{height:auto}
+.contact .k.skick{font-size:11.5px}
+.head p{color:var(--soft)}
+.marq{opacity:.55}
+
+/* showroom façon App Store */
+.store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.app{position:relative;display:grid;border:1px solid var(--line);border-radius:28px;background:rgba(10,10,11,.6);text-decoration:none;color:inherit;transition:border-color .4s,background .4s}
+.app.big{grid-column:1/-1;padding:clamp(22px,3vw,40px);gap:clamp(22px,3vh,32px)}
+.app-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2vw,28px);align-items:center}
+.ico{width:clamp(76px,8vw,112px);aspect-ratio:1;border-radius:22.5%;object-fit:cover;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 40px -18px rgba(184,245,208,.35)}
+.app h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:.05em;line-height:1.1}
+.app-sub{margin-top:8px;color:var(--text);font-size:15px}
+.app-cat{margin-top:6px;font:500 11px/1.4 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.app-get{display:grid;gap:10px;justify-items:end;text-align:right}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:10px 22px;border-radius:999px;background:var(--mint);color:#0a0a0b;font:600 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .3s,transform .3s}
+.pill:hover{background:#fff}
+.pill.ghost{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 1px rgba(184,245,208,.45)}
+.pill-note{font:500 10.5px/1.4 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.app-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-block:1px solid var(--line)}
+.app-info div{padding:16px 10px;text-align:center}
+.app-info div+div{border-left:1px solid var(--line)}
+.app-info dt{font:500 10.5px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.app-info dd{margin:10px 0 0;font:500 clamp(15px,1.3vw,18px)/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.app-info dd.live{color:var(--mint)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*clamp(22px,3vw,40px));padding-inline:clamp(22px,3vw,40px);scroll-padding-inline:clamp(22px,3vw,40px)}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:none;height:clamp(340px,44vh,460px);width:auto;aspect-ratio:720/1558;border-radius:22px;scroll-snap-align:start;box-shadow:0 0 0 1px rgba(255,255,255,.1);background:#151517}
+.shots:focus-visible{outline:1px solid var(--mint);outline-offset:6px}
+.app-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px}
+.app-foot p{color:var(--text);max-width:52ch}
+.app-links{display:flex;gap:22px}
+.app-links a{font:500 11.5px/1 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .3s}
+.app-links a:hover{color:var(--mint)}
+.app.mini{grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(18px,2vw,26px)}
+.app.mini .ico{width:clamp(64px,6vw,84px)}
+.app.mini h3{font-size:clamp(18px,1.6vw,22px)}
+.ico-lab,.ico-you{display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,rgba(184,245,208,.16),#111113 70%)}
+.ico-lab svg,.ico-you svg{width:56%;height:56%}
+.ico-you{background:transparent;box-shadow:inset 0 0 0 1px rgba(184,245,208,.5)!important;border:0}
+.you:hover{border-color:rgba(184,245,208,.5);background:rgba(184,245,208,.04)}
+@media(max-width:860px){.store{grid-template-columns:1fr}.app-top{grid-template-columns:auto minmax(0,1fr)}.app-get{grid-column:1/-1;justify-items:start;text-align:left;grid-template-columns:auto auto;align-items:center;gap:14px}
+  .app-info{grid-template-columns:repeat(2,minmax(0,1fr))}.app-info div:nth-child(3){border-left:0}.app-info div:nth-child(n+3){border-top:1px solid var(--line)}
+  .app.mini{grid-template-columns:auto minmax(0,1fr);}.app.mini .pill{grid-column:2;justify-self:start}}
+
+/* collaborations : quatre colonnes à filets, numérotées */
+.collab .grid4{gap:0;border-top:1px solid var(--line)}
+.co{position:relative;border:0;border-radius:0;background:none;padding:30px 26px 34px;gap:14px}
+.co+.co{border-left:1px solid var(--line)}
+.co::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--mint);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.co:hover{transform:none}.co:hover::before{width:100%}
+.co .no{font:500 11px/1 var(--disp);letter-spacing:.24em;color:var(--mint)}
+.co svg{width:30px;height:30px;margin:10px 0 4px;opacity:.9}
+.co h3{font-size:16px;letter-spacing:.14em}
+.co p{color:var(--soft)}
+@media(max-width:1000px){.co:nth-child(3){border-left:0}.co:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.co+.co{border-left:0;border-top:1px solid var(--line)}.co{padding-inline:0}}
+
+/* sur mesure : formulaire épuré, champs soulignés façon SpaceX */
+.form{background:rgba(10,10,11,.6);border-radius:28px}
+.form h3{letter-spacing:.06em}
+input,textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;padding:12px 2px}
+input:focus,textarea:focus{border-color:var(--mint)}
+label,.chips legend{font:500 11px/1.4 var(--disp);letter-spacing:.2em;text-transform:uppercase}
+.ck{font:400 14px/1.5 Inter,sans-serif;letter-spacing:0;text-transform:none}
+.chips label{border-radius:999px;font:500 11.5px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:11px 16px}
+.send{border-radius:999px;font:600 12px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;padding:16px 30px}
+.st .dot{background:#0a0a0b}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -356,113 +428,79 @@ h1,h2,h3,.menu a,.mrow span,.pre .pn{text-transform:uppercase;font-weight:500;le
 <section class="apps band" id="apps">
   <div class="wrap">
     <div class="head">
-      <h2 class="split">Showroom</h2>
-      <p>Nos créations. Chaque app est un monde. D'autres arrivent bientôt.</p>
+      <div><p class="skick"><i></i>Nos apps</p><h2 class="split">Showroom</h2></div>
+      <p>Nos créations, présentées comme sur votre téléphone. Chaque app est un monde. D'autres arrivent bientôt.</p>
     </div>
-    <div class="cards">
-      <article class="card pf">
-        <a class="art" href="petite-france/index.html" aria-label="Découvrir Petite France">
-          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" aria-label="Illustration : le village de Petite France et sa boulangerie">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".55" stop-color="#c8714f"/><stop offset="1" stop-color="#f6c58f"/></linearGradient>
-              <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8f6a"/><stop offset="1" stop-color="#5f7552"/></linearGradient>
-              <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6e45"/><stop offset="1" stop-color="#3c5636"/></linearGradient>
-              <pattern id="stripe" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#c9433a"/><rect x="14" width="14" height="10" fill="#f6ead6"/></pattern>
-              <radialGradient id="win" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#f3a64f"/></radialGradient>
-            </defs>
-            <rect width="600" height="400" fill="url(#sky)"/>
-            <g fill="#fff"><circle cx="60" cy="40" r="1.4"/><circle cx="160" cy="24" r="1"/><circle cx="250" cy="56" r="1.2"/><circle cx="360" cy="30" r="1"/><circle cx="520" cy="46" r="1.4"/><circle cx="430" cy="16" r="1"/></g>
-            <circle cx="470" cy="118" r="40" fill="#ffd9a8" opacity=".9"/><circle cx="470" cy="118" r="64" fill="#ffd9a8" opacity=".18"/>
-            <path d="M0 238C110 196 210 214 310 204S500 176 600 200V400H0Z" fill="url(#h1)"/>
-            <path d="M0 290C130 252 250 278 380 262S530 250 600 246V400H0Z" fill="url(#h2)"/>
-            <rect x="96" y="160" width="42" height="122" fill="#e7d3b3"/><rect x="96" y="160" width="12" height="122" fill="#c9b493"/>
-            <path d="M92 162L117 92 142 162Z" fill="#3e5070"/><path d="M92 162L117 92 117 162Z" fill="#2f3e5a"/>
-            <rect x="115" y="78" width="4" height="16" fill="#3e5070"/><rect x="109" y="83" width="16" height="3" fill="#3e5070"/>
-            <circle cx="117" cy="186" r="9" fill="#f6ead6" stroke="#3e5070" stroke-width="2"/><path d="M117 186v-6M117 186h4" stroke="#3e5070" stroke-width="1.6"/>
-            <rect x="138" y="212" width="70" height="70" fill="#e7d3b3"/><path d="M132 214L170 188 214 214Z" fill="#a9493a"/>
-            <path d="M110 282v-26a7 7 0 0 1 14 0v26Z" fill="#ffcf7a"/>
-            <path d="M138 196Q210 236 262 214" stroke="#3b2618" stroke-width="1.2" fill="none"/>
-            <g><path d="M150 203l5 12 5-10Z" fill="#2f4f9e"/><path d="M172 213l5 12 5-10Z" fill="#f6ead6"/><path d="M194 219l5 12 5-10Z" fill="#c9433a"/><path d="M216 221l5 12 5-10Z" fill="#2f4f9e"/><path d="M238 219l5 11 5-10Z" fill="#f6ead6"/></g>
-            <rect x="250" y="222" width="168" height="118" fill="#f1e4cc"/><rect x="250" y="222" width="20" height="118" fill="#d8c6a6"/>
-            <path d="M238 226L334 168 430 226Z" fill="#a9493a"/><path d="M238 226L334 168 334 226Z" fill="#8c3a2d"/>
-            <rect x="378" y="174" width="20" height="36" fill="#8c3a2d"/>
-            <g fill="#f3efe8"><circle class="smoke" cx="388" cy="164" r="9"/><circle class="smoke" cx="392" cy="160" r="8"/><circle class="smoke" cx="384" cy="166" r="7"/></g>
-            <rect x="276" y="232" width="116" height="22" rx="3" fill="#2b1a10"/>
-            <text x="334" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#ffd27a" letter-spacing="2">BOULANGERIE</text>
-            <rect x="258" y="264" width="152" height="20" fill="url(#stripe)"/>
-            <g fill="#f6ead6"><circle cx="265" cy="284" r="7"/><circle cx="279" cy="284" r="7" fill="#c9433a"/><circle cx="293" cy="284" r="7"/><circle cx="307" cy="284" r="7" fill="#c9433a"/><circle cx="321" cy="284" r="7"/><circle cx="335" cy="284" r="7" fill="#c9433a"/><circle cx="349" cy="284" r="7"/><circle cx="363" cy="284" r="7" fill="#c9433a"/><circle cx="377" cy="284" r="7"/><circle cx="391" cy="284" r="7" fill="#c9433a"/><circle cx="405" cy="284" r="7"/></g>
-            <rect x="272" y="296" width="62" height="40" rx="2" fill="url(#win)"/><rect x="272" y="296" width="62" height="40" rx="2" fill="none" stroke="#3b2618" stroke-width="3"/>
-            <g fill="#b9772f"><ellipse cx="290" cy="326" rx="12" ry="5"/><ellipse cx="314" cy="327" rx="13" ry="5"/></g>
-            <rect x="352" y="294" width="40" height="46" rx="2" fill="#5a3524"/><circle cx="384" cy="318" r="2.4" fill="#ffd27a"/>
-            <rect x="452" y="250" width="96" height="86" fill="#e8c79c"/><path d="M444 254L500 214 556 254Z" fill="#6e4636"/>
-            <rect x="468" y="272" width="22" height="24" fill="url(#win)"/><rect x="510" y="272" width="22" height="24" fill="#4c6a80"/><rect x="490" y="302" width="20" height="34" fill="#34445e"/>
-            <g><rect x="226" y="296" width="6" height="40" fill="#3b2618"/><circle cx="229" cy="286" r="22" fill="#34502f"/><circle cx="222" cy="280" r="10" fill="#47683d"/></g>
-            <g><rect x="566" y="300" width="6" height="40" fill="#3b2618"/><circle cx="569" cy="290" r="20" fill="#34502f"/></g>
-            <g><rect x="40" y="300" width="6" height="40" fill="#3b2618"/><circle cx="43" cy="288" r="24" fill="#34502f"/><circle cx="36" cy="282" r="11" fill="#47683d"/></g>
-            <path d="M0 336H600V400H0Z" fill="#b79b6e"/><path d="M0 336H600" stroke="#9c815a" stroke-width="3"/>
-            <g transform="translate(150 330)"><ellipse cx="0" cy="8" rx="20" ry="3" fill="#9c815a"/><rect x="-14" y="-12" width="26" height="14" rx="7" fill="#7a4e3a"/><circle cx="14" cy="-14" r="8" fill="#7a4e3a"/><path d="M12-20l-3-8 7 4Z" fill="#4e3125"/><circle cx="17" cy="-15" r="1.5" fill="#1a0f08"/><rect x="-12" y="0" width="4" height="8" fill="#7a4e3a"/><rect x="6" y="0" width="4" height="8" fill="#7a4e3a"/><path d="M-14-8q-8-6-6-12" stroke="#7a4e3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-            <rect width="600" height="400" fill="url(#fade)" opacity="0"/>
-          </svg>
-        </a>
-        <div class="body">
-          <span class="tag">Bientôt sur iPhone et Android</span>
-          <h3>Petite France</h3>
+    <div class="store">
+      <article class="app big">
+        <div class="app-top">
+          <img class="ico" src="petite-france/img/icone.jpg" alt="Icône de Petite France" width="256" height="256" loading="lazy">
+          <div class="app-id">
+            <h3>Petite France</h3>
+            <p class="app-sub">Faites revivre un village français</p>
+            <p class="app-cat">Jeu · Simulation</p>
+          </div>
+          <div class="app-get"><a class="pill" href="petite-france/index.html">Découvrir</a><span class="pill-note">Bientôt sur iPhone et Android</span></div>
+        </div>
+        <dl class="app-info">
+          <div><dt>Prix</dt><dd>Gratuit</dd></div>
+          <div><dt>Catégorie</dt><dd>Jeu</dd></div>
+          <div><dt>Appareils</dt><dd>iPhone · Android</dd></div>
+          <div><dt>Statut</dt><dd class="live">Bientôt</dd></div>
+        </dl>
+        <div class="shots" data-lenis-prevent-wheel tabindex="0" role="region" aria-label="Captures d'écran de Petite France">
+          <img src="petite-france/img/t-village.jpg" alt="Le village vu du ciel" width="720" height="1558" loading="lazy" decoding="async">
+          <img src="petite-france/img/t-maisons.jpg" alt="Le catalogue des maisons" width="720" height="1558" loading="lazy" decoding="async">
+          <img src="petite-france/img/t-fete.jpg" alt="La fête au village" width="720" height="1558" loading="lazy" decoding="async">
+          <img src="petite-france/img/t-decor.jpg" alt="Arbres et décors" width="720" height="1558" loading="lazy" decoding="async">
+          <img src="petite-france/img/t-imprevu.jpg" alt="Un imprévu : le four s'emballe" width="720" height="1558" loading="lazy" decoding="async">
+        </div>
+        <div class="app-foot">
           <p>Rallumez le four du village. Faites grandir le bourg. Tenez tête au promoteur.</p>
-          <div class="cbtn"><a class="btn m" href="petite-france/index.html">Découvrir le jeu</a></div>
-          <div class="meta"><span>Jeu · Gratuit</span><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
+          <div class="app-links"><a href="petite-france/support.html">Support</a><a href="petite-france/confidentialite.html">Confidentialité</a></div>
         </div>
       </article>
-
-      <article class="card inc">
-        <div class="art">
-          <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-label="Illustration : une fiole en incubation">
-            <defs><radialGradient id="glow2" cx=".5" cy=".7" r=".5"><stop offset="0" stop-color="#b8f5d0" stop-opacity=".3"/><stop offset="1" stop-color="#b8f5d0" stop-opacity="0"/></radialGradient></defs>
-            <circle cx="200" cy="150" r="130" fill="url(#glow2)"/>
-            <path d="M182 30h36v50l44 90a14 14 0 0 1-12 20H150a14 14 0 0 1-12-20l44-90Z" fill="none" stroke="#b8f5d0" stroke-width="2"/>
-            <path d="M160 140h80l18 32a9 9 0 0 1-8 13H150a9 9 0 0 1-8-13Z" fill="#b8f5d0" opacity=".9"/>
-            <path d="M174 30h52" stroke="#b8f5d0" stroke-width="4" stroke-linecap="round"/>
-            <g fill="#b8f5d0"><circle class="bub" cx="188" cy="150" r="4"/><circle class="bub" cx="208" cy="154" r="3" style="animation-delay:-1s"/><circle class="bub" cx="222" cy="150" r="5" style="animation-delay:-2.1s"/><circle class="bub" cx="198" cy="158" r="2.5" style="animation-delay:-.5s"/></g>
-          </svg>
-        </div>
-        <div class="body">
-          <span class="tag">En incubation</span>
-          <h3>Prochaine app</h3>
-          <p>Elle prend forme dans le labo. Plus d'infos bientôt.</p>
-        </div>
+      <article class="app mini">
+        <div class="ico ico-lab"><svg viewBox="0 0 48 48" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M19 8h10M21 8v11L12 36a4 4 0 0 0 3.5 6h17a4 4 0 0 0 3.5-6L27 19V8"/><path d="M15.5 31h17" opacity=".6"/><circle cx="22" cy="36" r="1.4" fill="#b8f5d0" stroke="none"/><circle cx="27" cy="33" r="1" fill="#b8f5d0" stroke="none"/></svg></div>
+        <div class="app-id"><h3>Prochaine app</h3><p class="app-sub">En incubation dans le labo</p><p class="app-cat">Plus d'infos bientôt</p></div>
+        <span class="pill ghost">Bientôt</span>
       </article>
-
-      <a class="card you" href="#idee">
-        <h3>Et la vôtre ?</h3>
-        <div class="row"><p>Une app sur mesure pour votre besoin. Demandez un devis.</p><span class="plus"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+      <a class="app mini you" href="#idee">
+        <div class="ico ico-you"><svg viewBox="0 0 48 48" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linecap="round"><path d="M24 14v20M14 24h20"/></svg></div>
+        <div class="app-id"><h3>Votre app</h3><p class="app-sub">Sur mesure, selon votre besoin</p><p class="app-cat">iPhone · Android · Web</p></div>
+        <span class="pill">Devis</span>
       </a>
     </div>
   </div>
 </section>
 
 <section class="collab band" id="collab">
-  <div class="halo" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
-      <h2 class="split">Collaborations</h2>
+      <div><p class="skick"><i></i>Ensemble</p><h2 class="split">Collaborations</h2></div>
       <p>Les grandes idées se construisent à plusieurs.</p>
     </div>
     <div class="grid4">
       <div class="co">
+        <span class="no">01</span>
         <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M7 33l4-11 16-16 7 7-16 16Z"/><path d="M23 10l7 7"/></svg>
         <h3>Créatifs</h3>
         <p>Illustration, 3D, musique, sons. Votre univers mérite une app.</p>
       </div>
       <div class="co">
+        <span class="no">02</span>
         <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13L6 20l8 7M26 13l8 7-8 7M22 9l-4 22"/></svg>
         <h3>Studios indés</h3>
         <p>Co-développement et partage de savoir-faire.</p>
       </div>
       <div class="co">
+        <span class="no">03</span>
         <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><rect x="12" y="4" width="16" height="32" rx="4"/><path d="M17 30h6"/><path d="M16 17l3 3 6-7" stroke-linecap="round"/></svg>
         <h3>Testeurs</h3>
         <p>Jouez avant tout le monde. Premiers tests début 2027.</p>
       </div>
       <div class="co">
+        <span class="no">04</span>
         <svg viewBox="0 0 40 40" fill="none" stroke="#b8f5d0" stroke-width="1.6" stroke-linejoin="round"><path d="M5 35h30M8 35V19l12-9 12 9v16"/><path d="M17 35v-8h6v8"/></svg>
         <h3>Lieux et associations</h3>
         <p>Faire découvrir un territoire ou une cause, par le jeu.</p>
@@ -474,7 +512,7 @@ h1,h2,h3,.menu a,.mrow span,.pre .pn{text-transform:uppercase;font-weight:500;le
 <section class="idea band" id="idee">
   <div class="wrap">
     <div class="head">
-      <h2 class="split">Votre app sur mesure.</h2>
+      <div><p class="skick"><i></i>Votre projet</p><h2 class="split">Votre app sur mesure.</h2></div>
       <p>On crée des apps et des solutions sur mesure, selon votre besoin. Un questionnaire, et on vous rappelle avec un devis.</p>
     </div>
     <div class="route" id="route">
@@ -525,7 +563,7 @@ h1,h2,h3,.menu a,.mrow span,.pre .pn{text-transform:uppercase;font-weight:500;le
 
 <section class="contact band" id="contact">
   <div class="wrap">
-    <p class="k">Contact</p>
+    <p class="k skick"><i></i>Contact</p>
     <h2 class="split">Rêvons plus grand, ensemble.</h2>
     <a class="mail" href="mailto:contact@nobraynlabs.fr">contact@nobraynlabs.fr</a>
   </div>
@@ -821,9 +859,8 @@ $$('.head h2, .contact h2').forEach(h=>{const ch=h.querySelectorAll('i');
   gsap.set(ch,{yPercent:110,opacity:0});
   ScrollTrigger.create({trigger:h,start:'top 94%',once:true,onEnter:s=>{const d=vd(s,.8);gsap.to(ch,{yPercent:0,opacity:1,duration:d,ease:'power3.out',stagger:d*.02,overwrite:true});}});});
 $$('.head p').forEach(p=>rise(p,p,{delay:.2}));
-rise('.card','.cards',{y:90,scale:.97,stagger:.15});
-if(!MOB)gsap.utils.toArray('.card .art svg').forEach(s=>gsap.fromTo(s,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:s.closest('.card'),start:'top bottom',end:'bottom top',scrub:true}}));
-if(!MOB)gsap.fromTo('.collab .halo',{scale:.2,opacity:0},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:'#collab',start:'top bottom',end:'center center',scrub:true}});
+rise('.app','.store',{y:70,stagger:.12});
+rise('.shots img','.shots',{y:40,stagger:.07});
 rise('.co','.grid4');
 rise('.st','#route',{y:40});
 rise('.form','.form',{y:80,scale:.97});
