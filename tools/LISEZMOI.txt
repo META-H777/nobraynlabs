@@ -1,0 +1,3 @@
+Modèle de main : WebXR Input Profiles (generic-hand), https://github.com/immersive-web/webxr-input-profiles
+Copyright © W3C. Licence : W3C Software and Document License, https://www.w3.org/copyright/software-license/
+Générer : node tools/gen2.js 9000 hands.b64 (le résultat est collé dans index.html, fonction handshake)
